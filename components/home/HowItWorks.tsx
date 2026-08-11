@@ -69,6 +69,7 @@ export default function HowItWorks() {
                   alt={step.alt}
                   width={360}
                   height={360}
+                  loading="eager"
                   className="w-full h-auto object-contain"
                 />
               </div>
