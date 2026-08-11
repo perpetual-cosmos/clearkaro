@@ -3,13 +3,13 @@
 import { motion } from "framer-motion";
 import BookDemoButton from "../shared/BookDemoButton";
 import Link from "next/link";
-import { Sparkles, Star } from "lucide-react";
-import HeroClassroomVector from "../vectors/HeroClassroomVector";
+import Image from "next/image";
+import { Sparkles, Video, CheckCircle2, Star } from "lucide-react";
 
 export default function HeroSection() {
   return (
     <section className="relative min-h-[calc(100vh-104px)] flex items-center justify-center py-12 lg:py-20 overflow-hidden">
-      {/* Dynamic Background Glow */}
+      {/* Dynamic Ambient Background Glow */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[500px] bg-gold/10 blur-[160px] rounded-full pointer-events-none" />
 
       <div className="container mx-auto px-6 relative z-10">
@@ -94,14 +94,62 @@ export default function HeroSection() {
             </motion.div>
           </motion.div>
 
-          {/* Right Column: Native React SVG Classroom Vector Visual */}
+          {/* Right Column: Floating Seamless 2D Vector Illustration Image */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.95, y: 20 }}
+            initial={{ opacity: 0, scale: 0.9, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             transition={{ duration: 0.9, delay: 0.3 }}
-            className="lg:col-span-5 relative"
+            className="lg:col-span-5 relative flex items-center justify-center"
           >
-            <HeroClassroomVector />
+            {/* Ambient Backlight Glow */}
+            <div className="absolute inset-0 bg-gradient-to-tr from-gold/25 via-gold/10 to-transparent rounded-full blur-3xl pointer-events-none" />
+
+            {/* Seamless 2D Vector Illustration Image (NO background box/border) */}
+            <div className="relative z-10 w-full max-w-[520px] filter drop-shadow-[0_15px_40px_rgba(212,175,55,0.2)] transition-transform duration-500 hover:scale-[1.03]">
+              <Image
+                src="/images/vectors/hero_classroom.png"
+                alt="ClearKaro 1-on-1 Virtual Classroom Illustration"
+                width={700}
+                height={700}
+                priority
+                className="w-full h-auto object-contain"
+              />
+            </div>
+
+            {/* Floating Glass Widget 1: Live Status */}
+            <motion.div
+              initial={{ opacity: 0, x: -20 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ delay: 1 }}
+              className="absolute top-2 left-0 sm:-left-4 glass px-4 py-2.5 rounded-2xl border border-gold/40 flex items-center gap-3 shadow-2xl z-20 backdrop-blur-xl"
+            >
+              <div className="w-8 h-8 rounded-xl bg-gold/20 flex items-center justify-center text-gold">
+                <Video size={16} />
+              </div>
+              <div>
+                <div className="flex items-center gap-2">
+                  <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                  <span className="text-xs font-bold text-primary">Live 1-on-1 Session</span>
+                </div>
+                <span className="text-[10px] text-muted-text font-mono">HD Audio & Digital Board</span>
+              </div>
+            </motion.div>
+
+            {/* Floating Glass Widget 2: Verification Badge */}
+            <motion.div
+              initial={{ opacity: 0, x: 20 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ delay: 1.2 }}
+              className="absolute bottom-2 right-0 sm:-right-4 glass px-4 py-2.5 rounded-2xl border border-gold/40 flex items-center gap-3 shadow-2xl z-20 backdrop-blur-xl"
+            >
+              <div className="w-8 h-8 rounded-xl bg-gold/20 flex items-center justify-center text-gold">
+                <CheckCircle2 size={16} />
+              </div>
+              <div>
+                <span className="text-xs font-bold text-primary block">Registered Institute Educator</span>
+                <span className="text-[10px] text-gold font-mono">Passionate Mentors & Experts</span>
+              </div>
+            </motion.div>
           </motion.div>
 
         </div>

@@ -3,8 +3,8 @@
 import BookDemoButton from "../shared/BookDemoButton";
 import { MessageSquare, CheckCircle, Sparkles } from "lucide-react";
 import Link from "next/link";
+import Image from "next/image";
 import { motion } from "framer-motion";
-import CTARocketVector from "../vectors/CTARocketVector";
 
 export default function CTABanner() {
   return (
@@ -46,7 +46,7 @@ export default function CTABanner() {
                 </div>
                 <div className="flex items-center gap-2 text-sm text-primary font-medium">
                   <CheckCircle size={16} className="text-gold flex-shrink-0" />
-                  <span>Verified Top 1% Tutors</span>
+                  <span>Registered Institute Educator</span>
                 </div>
                 <div className="flex items-center gap-2 text-sm text-primary font-medium">
                   <CheckCircle size={16} className="text-gold flex-shrink-0" />
@@ -69,15 +69,23 @@ export default function CTABanner() {
               </div>
             </motion.div>
 
-            {/* Right Native Vector Illustration */}
+            {/* Right Seamless Vector Illustration Image (NO card box container) */}
             <motion.div
               initial={{ opacity: 0, scale: 0.9, y: 20 }}
               whileInView={{ opacity: 1, scale: 1, y: 0 }}
               transition={{ duration: 0.8 }}
               viewport={{ once: true }}
-              className="lg:col-span-5 relative"
+              className="lg:col-span-5 relative flex items-center justify-center"
             >
-              <CTARocketVector />
+              <div className="relative w-full max-w-[420px] filter drop-shadow-[0_15px_40px_rgba(212,175,55,0.2)] transition-transform duration-500 hover:scale-[1.03]">
+                <Image
+                  src="/images/vectors/cta_achievement.png"
+                  alt="Student success rocket illustration"
+                  width={500}
+                  height={500}
+                  className="w-full h-auto object-contain"
+                />
+              </div>
             </motion.div>
 
           </div>

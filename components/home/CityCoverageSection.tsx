@@ -1,9 +1,9 @@
 "use client";
 
 import { motion } from "framer-motion";
+import Image from "next/image";
 import Link from "next/link";
 import { MapPin, Navigation, ArrowRight } from "lucide-react";
-import IndiaMapVector from "../vectors/IndiaMapVector";
 
 const CITIES = [
   { name: "Delhi", count: "250+ Tutors", href: "/locations/delhi" },
@@ -26,7 +26,7 @@ export default function CityCoverageSection() {
       <div className="container mx-auto px-6 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           
-          {/* Left Column: Native IndiaMapVector Component */}
+          {/* Left Column: Seamless Floating India Map Vector Image (NO card container) */}
           <motion.div
             initial={{ opacity: 0, x: -30 }}
             whileInView={{ opacity: 1, x: 0 }}
@@ -34,7 +34,15 @@ export default function CityCoverageSection() {
             viewport={{ once: true }}
             className="lg:col-span-6 relative flex items-center justify-center"
           >
-            <IndiaMapVector />
+            <div className="relative w-full max-w-[500px] filter drop-shadow-[0_15px_40px_rgba(212,175,55,0.2)] transition-transform duration-500 hover:scale-[1.02]">
+              <Image
+                src="/images/vectors/india_city_map.png"
+                alt="ClearKaro India Regional Coverage Map Illustration"
+                width={650}
+                height={650}
+                className="w-full h-auto object-contain"
+              />
+            </div>
           </motion.div>
 
           {/* Right Column: Information & City Selection Grid */}

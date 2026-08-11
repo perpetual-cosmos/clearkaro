@@ -100,7 +100,7 @@ export default function HeroClassroomVector() {
               <div className="flex items-center gap-1">
                 <span className="text-xs font-bold text-primary truncate">Dr. Evelyn R.</span>
               </div>
-              <span className="text-[10px] font-mono text-gold block">IIT Delhi • Math Tutor</span>
+              <span className="text-[10px] font-mono text-gold block">Senior Mentor • Math Expert</span>
               <div className="flex items-center gap-2 mt-1">
                 <Mic size={10} className="text-emerald-400" />
                 <Video size={10} className="text-emerald-400" />
@@ -143,8 +143,8 @@ export default function HeroClassroomVector() {
           <CheckCircle2 size={18} />
         </div>
         <div className="text-left">
-          <span className="text-xs font-bold text-primary block">Top 1% Verified Tutors</span>
-          <span className="text-[10px] font-mono text-gold">IIT / NIT / Top Educators</span>
+          <span className="text-xs font-bold text-primary block">Registered Institute Educator</span>
+          <span className="text-[10px] font-mono text-gold">Passionate Mentors & Experts</span>
         </div>
       </motion.div>
 

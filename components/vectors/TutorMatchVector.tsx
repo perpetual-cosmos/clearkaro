@@ -31,7 +31,7 @@ export default function TutorMatchVector() {
         </div>
 
         <h4 className="font-bold text-sm text-primary">Aman Kumar</h4>
-        <span className="text-[11px] font-mono text-gold block mb-2">IIT Kharagpur • 7+ Yrs Exp</span>
+        <span className="text-[11px] font-mono text-gold block mb-2">Registered Institute Mentor • 7+ Yrs Exp</span>
 
         {/* Ratings */}
         <div className="flex items-center justify-center gap-1 mb-2">

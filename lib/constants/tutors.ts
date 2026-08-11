@@ -38,7 +38,7 @@ export const tutors: Tutor[] = [
     name: "Rahul Gupta",
     photo: "/tutors/rahul.jpg",
     subjects: ["Python", "MERN Stack"],
-    qualification: "B.Tech Computer Science (IIT Kanpur)",
+    qualification: "B.Tech Computer Science (Senior Software Engineer & Mentor)",
     experience: "5+ Years",
     rating: 5.0,
     studentCount: 200,
