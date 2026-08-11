@@ -1,0 +1,2112 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EdTech SEO + GEO Strategy — India Tutoring Platform</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&family=DM+Mono:wght@400;500&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --ink: #0d0f14;
+      --paper: #f5f3ee;
+      --accent: #e8401a;
+      --accent2: #2563d4;
+      --accent3: #16a34a;
+      --muted: #6b7280;
+      --border: #d4cfc5;
+      --highlight: #fef3c7;
+      --card: #ffffff;
+      --tag-bg: #eef2ff;
+      --tag-txt: #2563d4;
+      --warn-bg: #fff7ed;
+      --warn-txt: #9a3412;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.7;
+      font-size: 15px;
+    }
+
+    /* ── LAYOUT ── */
+    .page-wrap {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 0 24px 80px;
+    }
+
+    /* ── COVER ── */
+    .cover {
+      background: var(--ink);
+      color: #fff;
+      padding: 64px 40px 48px;
+      margin-bottom: 56px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cover::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(-45deg,
+          transparent,
+          transparent 40px,
+          rgba(255, 255, 255, 0.02) 40px,
+          rgba(255, 255, 255, 0.02) 80px);
+    }
+
+    .cover-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.15em;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .cover h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(28px, 5vw, 52px);
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 20px;
+    }
+
+    .cover h1 span {
+      color: var(--accent);
+    }
+
+    .cover-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.55);
+      margin-top: 28px;
+      padding-top: 28px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .cover-meta strong {
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    /* ── TOC ── */
+    .toc {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 28px 32px;
+      margin-bottom: 56px;
+    }
+
+    .toc-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .toc ol {
+      counter-reset: toc;
+      list-style: none;
+      columns: 2;
+      gap: 8px;
+    }
+
+    @media (max-width: 600px) {
+      .toc ol {
+        columns: 1;
+      }
+    }
+
+    .toc li {
+      counter-increment: toc;
+      margin-bottom: 8px;
+    }
+
+    .toc li::before {
+      content: "0" counter(toc) ".";
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      color: var(--accent);
+      margin-right: 8px;
+    }
+
+    .toc a {
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .toc a:hover {
+      color: var(--accent2);
+    }
+
+    /* ── SECTIONS ── */
+    .section {
+      margin-bottom: 64px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 28px;
+      padding-bottom: 14px;
+      border-bottom: 2px solid var(--ink);
+    }
+
+    .section-num {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      background: var(--accent);
+      color: #fff;
+      padding: 2px 8px;
+      font-weight: 500;
+    }
+
+    .section-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 22px;
+      font-weight: 800;
+    }
+
+    /* ── CARDS ── */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 20px;
+    }
+
+    .card-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-title .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+    }
+
+    .dot-red {
+      background: var(--accent);
+    }
+
+    .dot-blue {
+      background: var(--accent2);
+    }
+
+    .dot-green {
+      background: var(--accent3);
+    }
+
+    .dot-orange {
+      background: #f59e0b;
+    }
+
+    /* ── COMPETITOR TABLE ── */
+    .table-wrap {
+      overflow-x: auto;
+      margin-bottom: 20px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    thead tr {
+      background: var(--ink);
+      color: #fff;
+    }
+
+    th {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      padding: 10px 12px;
+      text-align: left;
+      font-size: 12px;
+      letter-spacing: 0.05em;
+    }
+
+    td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    tr:nth-child(even) td {
+      background: #faf9f7;
+    }
+
+    .str {
+      color: var(--accent3);
+      font-weight: 600;
+    }
+
+    .wk {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .gap-badge {
+      display: inline-block;
+      background: var(--tag-bg);
+      color: var(--tag-txt);
+      font-size: 11px;
+      padding: 2px 7px;
+      font-family: 'DM Mono', monospace;
+      border-radius: 2px;
+      margin: 2px 2px 2px 0;
+    }
+
+    .gap-badge.orange {
+      background: #fff7ed;
+      color: #9a3412;
+    }
+
+    .gap-badge.green {
+      background: #f0fdf4;
+      color: #166534;
+    }
+
+    /* ── KEYWORD TABLES ── */
+    .kw-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      margin-bottom: 16px;
+    }
+
+    .kw-table th {
+      background: #1e293b;
+      color: #fff;
+      padding: 8px 12px;
+      text-align: left;
+      font-size: 11px;
+      font-family: 'DM Mono', monospace;
+      letter-spacing: 0.08em;
+    }
+
+    .kw-table td {
+      padding: 8px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .kw-table tr:hover td {
+      background: #f8f7f4;
+    }
+
+    .vol {
+      font-family: 'DM Mono', monospace;
+      font-size: 12px;
+    }
+
+    .vol.high {
+      color: var(--accent3);
+      font-weight: 600;
+    }
+
+    .vol.med {
+      color: #d97706;
+      font-weight: 600;
+    }
+
+    .vol.low {
+      color: var(--muted);
+    }
+
+    .intent-badge {
+      font-size: 10px;
+      font-family: 'DM Mono', monospace;
+      padding: 2px 6px;
+      border-radius: 2px;
+      font-weight: 500;
+    }
+
+    .intent-T {
+      background: #fef9c3;
+      color: #713f12;
+    }
+
+    .intent-C {
+      background: #dbeafe;
+      color: #1e40af;
+    }
+
+    .intent-I {
+      background: #dcfce7;
+      color: #14532d;
+    }
+
+    .diff {
+      font-family: 'DM Mono', monospace;
+      font-size: 12px;
+    }
+
+    .diff.easy {
+      color: var(--accent3);
+    }
+
+    .diff.med {
+      color: #d97706;
+    }
+
+    .diff.hard {
+      color: var(--accent);
+    }
+
+    /* ── INSIGHT BOXES ── */
+    .insight {
+      border-left: 3px solid var(--accent2);
+      background: #eff6ff;
+      padding: 14px 18px;
+      margin: 16px 0;
+      font-size: 14px;
+    }
+
+    .insight.orange {
+      border-color: var(--accent);
+      background: var(--warn-bg);
+    }
+
+    .insight.green {
+      border-color: var(--accent3);
+      background: #f0fdf4;
+    }
+
+    .insight strong {
+      font-weight: 600;
+    }
+
+    /* ── SITE ARCH ── */
+    .arch-tree {
+      font-family: 'DM Mono', monospace;
+      font-size: 13px;
+      background: var(--ink);
+      color: #e2e8f0;
+      padding: 24px;
+      line-height: 2;
+      overflow-x: auto;
+    }
+
+    .arch-tree .l0 {
+      color: #f87171;
+      font-weight: 600;
+    }
+
+    .arch-tree .l1 {
+      color: #93c5fd;
+      padding-left: 20px;
+      display: block;
+    }
+
+    .arch-tree .l2 {
+      color: #86efac;
+      padding-left: 40px;
+      display: block;
+    }
+
+    .arch-tree .l3 {
+      color: #fcd34d;
+      padding-left: 60px;
+      display: block;
+    }
+
+    .arch-tree .comment {
+      color: #6b7280;
+      font-size: 11px;
+    }
+
+    /* ── LISTS ── */
+    ul.styled {
+      list-style: none;
+      padding: 0;
+    }
+
+    ul.styled li {
+      padding: 8px 0 8px 24px;
+      border-bottom: 1px solid var(--border);
+      position: relative;
+      font-size: 14px;
+    }
+
+    ul.styled li::before {
+      content: '→';
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    ul.styled li:last-child {
+      border-bottom: none;
+    }
+
+    /* ── TWO-COL ── */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    @media (max-width: 640px) {
+      .two-col {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ── BRAND CARDS ── */
+    .brand-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 20px;
+    }
+
+    .brand-name {
+      font-family: 'Syne', sans-serif;
+      font-size: 20px;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .brand-tagline {
+      font-style: italic;
+      color: var(--accent);
+      font-size: 14px;
+      margin-bottom: 10px;
+    }
+
+    .brand-why {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* ── CTA SECTION ── */
+    .cta-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    @media (max-width: 640px) {
+      .cta-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .cta-card {
+      background: var(--ink);
+      color: #fff;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .cta-card .cta-icon {
+      font-size: 28px;
+      margin-bottom: 10px;
+    }
+
+    .cta-card h4 {
+      font-family: 'Syne', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .cta-card p {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.6);
+    }
+
+    /* ── SUBSECTION ── */
+    .sub-h {
+      font-family: 'Syne', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      margin: 28px 0 12px;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .sub-h::before {
+      content: '▸';
+      color: var(--accent);
+      font-size: 12px;
+    }
+
+    /* ── TAGS ── */
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 10px 0;
+    }
+
+    .tag {
+      font-size: 12px;
+      font-family: 'DM Mono', monospace;
+      background: var(--tag-bg);
+      color: var(--tag-txt);
+      padding: 3px 8px;
+      border-radius: 2px;
+    }
+
+    .tag.orange {
+      background: #fff7ed;
+      color: #9a3412;
+    }
+
+    .tag.green {
+      background: #f0fdf4;
+      color: #166534;
+    }
+
+    .tag.dark {
+      background: var(--ink);
+      color: #fff;
+    }
+
+    /* ── PAIN POINTS ── */
+    .pain-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    @media(max-width:600px) {
+      .pain-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .pain-card {
+      padding: 20px;
+      border: 1px solid var(--border);
+      background: var(--card);
+    }
+
+    .pain-card h4 {
+      font-family: 'Syne', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .pain-card ul {
+      list-style: none;
+    }
+
+    .pain-card ul li {
+      font-size: 13px;
+      padding: 5px 0;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .pain-card ul li:last-child {
+      border-bottom: none;
+    }
+
+    .pain-card ul li::before {
+      content: '⚡ ';
+    }
+
+    /* ── PRICING ── */
+    .pricing-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .price-chip {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 14px 18px;
+      flex: 1;
+      min-width: 140px;
+    }
+
+    .price-chip .price {
+      font-family: 'Syne', sans-serif;
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--accent2);
+    }
+
+    .price-chip .price-label {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    /* ── FOOTER NOTE ── */
+    .footer-note {
+      background: var(--ink);
+      color: rgba(255, 255, 255, 0.5);
+      padding: 20px 24px;
+      margin-top: 48px;
+      font-size: 12px;
+      font-family: 'DM Mono', monospace;
+    }
+
+    .footer-note strong {
+      color: var(--accent);
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="cover">
+    <div class="page-wrap">
+      <div class="cover-label">Full-Stack SEO + GEO Strategy Document — v1.0</div>
+      <h1>EdTech Tutoring Platform<br><span>India Launch Playbook</span></h1>
+      <p style="color:rgba(255,255,255,0.6);max-width:560px;font-size:15px;margin-top:8px;">
+        Complete SEO architecture, GEO targeting, keyword research, competitor analysis, content strategy,
+        and conversion framework for a 1-on-1 tutoring + doubt-solving platform targeting India.
+      </p>
+      <div class="cover-meta">
+        <div><strong>Target Market</strong> India — North India Priority</div>
+        <div><strong>Audience</strong> Class 5–10 Students + Coding Beginners</div>
+        <div><strong>Subjects</strong> STEM School + Coding + Interview Prep</div>
+        <div><strong>Primary Goal</strong> Demo Class Bookings + Trial Conversions</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-wrap">
+
+    <div class="toc">
+      <div class="toc-title">Table of Contents</div>
+      <ol>
+        <li><a href="#s1">Market & Competitor Analysis</a></li>
+        <li><a href="#s2">Keyword Research</a></li>
+        <li><a href="#s3">GEO Optimization Strategy</a></li>
+        <li><a href="#s4">Audience Psychology</a></li>
+        <li><a href="#s5">Website Architecture (SEO-First)</a></li>
+        <li><a href="#s6">Content Strategy</a></li>
+        <li><a href="#s7">Conversion Strategy</a></li>
+        <li><a href="#s8">Branding Direction</a></li>
+      </ol>
+    </div>
+
+    <!-- ═══════════════════════════════════════════
+     SECTION 1: COMPETITOR ANALYSIS
+════════════════════════════════════════════ -->
+    <div class="section" id="s1">
+      <div class="section-header">
+        <span class="section-num">01</span>
+        <h2 class="section-title">Market & Competitor Analysis</h2>
+      </div>
+
+      <div class="sub-h">Top 10 Competitors in India</div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Platform</th>
+              <th>Model</th>
+              <th>Core Keywords Ranking</th>
+              <th>Pricing Signal</th>
+              <th class="str">Strengths</th>
+              <th class="wk">Weaknesses</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1</td>
+              <td><strong>Vedantu</strong></td>
+              <td>Live 1-on-1 + Group</td>
+              <td>online tuition, live classes, NCERT solutions</td>
+              <td>₹500–₹1,500/hr</td>
+              <td class="str">Brand trust, massive content library</td>
+              <td class="wk">Generic, not city-specific; expensive</td>
+            </tr>
+            <tr>
+              <td>2</td>
+              <td><strong>Byju's</strong></td>
+              <td>Pre-recorded + Live</td>
+              <td>NCERT class 10, JEE prep, online learning</td>
+              <td>₹20K–₹80K/year</td>
+              <td class="str">Brand awareness, gamified content</td>
+              <td class="wk">Trust issues post-controversy; rigid plans</td>
+            </tr>
+            <tr>
+              <td>3</td>
+              <td><strong>Unacademy</strong></td>
+              <td>Live + Recorded</td>
+              <td>competitive exam, UPSC, JEE coaching online</td>
+              <td>₹2K–₹10K/month</td>
+              <td class="str">Star teachers, subscription model</td>
+              <td class="wk">Mass-focused; no real 1-on-1 for school</td>
+            </tr>
+            <tr>
+              <td>4</td>
+              <td><strong>Superprof</strong></td>
+              <td>Tutor marketplace</td>
+              <td>private tutor near me, home tuition</td>
+              <td>₹300–₹800/hr</td>
+              <td class="str">Local tutor discovery, wide subject cover</td>
+              <td class="wk">Quality inconsistent; no brand promise</td>
+            </tr>
+            <tr>
+              <td>5</td>
+              <td><strong>UrbanPro</strong></td>
+              <td>Tutor marketplace</td>
+              <td>tuition near me, home tutor Delhi, Lucknow</td>
+              <td>₹200–₹700/hr</td>
+              <td class="str">City-level SEO pages already indexed</td>
+              <td class="wk">Lead-gen site, not a product; outdated UX</td>
+            </tr>
+            <tr>
+              <td>6</td>
+              <td><strong>Meritnation</strong></td>
+              <td>Content + Live</td>
+              <td>NCERT solutions class 8, 9, 10 science</td>
+              <td>₹5K–₹15K/year</td>
+              <td class="str">Deep NCERT content SEO coverage</td>
+              <td class="wk">Weak 1-on-1 product; design feels dated</td>
+            </tr>
+            <tr>
+              <td>7</td>
+              <td><strong>WhiteHatJr (BYJU's)</strong></td>
+              <td>Coding 1-on-1</td>
+              <td>coding classes for kids, coding for class 6</td>
+              <td>₹25K–₹60K/year</td>
+              <td class="str">Strong parent brand recall for coding</td>
+              <td class="wk">Very expensive; credibility issues; US-focus</td>
+            </tr>
+            <tr>
+              <td>8</td>
+              <td><strong>CodingNinjas / CN School</strong></td>
+              <td>Cohort + Recorded</td>
+              <td>learn C++ online, Python course India, DSA</td>
+              <td>₹8K–₹40K/course</td>
+              <td class="str">Strong dev community; placement focus</td>
+              <td class="wk">No school-level focus; not 1-on-1</td>
+            </tr>
+            <tr>
+              <td>9</td>
+              <td><strong>Toppr</strong></td>
+              <td>App + Live doubt</td>
+              <td>doubt solving app, class 10 maths solutions</td>
+              <td>₹1,500–₹4K/month</td>
+              <td class="str">Instant doubt solving; gamified quizzes</td>
+              <td class="wk">No coding; app-first hurts SEO discoverability</td>
+            </tr>
+            <tr>
+              <td>10</td>
+              <td><strong>IndiaBix / GFG</strong></td>
+              <td>Content / Interview</td>
+              <td>interview questions, DSA problems, aptitude</td>
+              <td>Free / Freemium</td>
+              <td class="str">Massive SEO footprint on interview terms</td>
+              <td class="wk">No tutoring product; purely informational</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="sub-h">Exploitable Keyword & Content Gaps</div>
+      <div class="card-grid">
+        <div class="card">
+          <div class="card-title"><span class="dot dot-red"></span>City-Level 1-on-1 Pages</div>
+          <p style="font-size:13px;color:var(--muted);margin-bottom:10px;">Nobody owns "1-on-1 online tuition in Kanpur"
+            or "doubt solving Lucknow". UrbanPro has city pages but they're lead-gen, not product pages.</p>
+          <div class="tags">
+            <span class="tag orange">GAP</span>
+            <span class="tag green">HIGH OPPORTUNITY</span>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title"><span class="dot dot-blue"></span>Coding for School Kids (Class 6–10)</div>
+          <p style="font-size:13px;color:var(--muted);margin-bottom:10px;">WhiteHatJr targets scratch/MIT App Inventor.
+            CodingNinjas targets college. The "Python for Class 8 student" intersection is nearly unoccupied.</p>
+          <div class="tags">
+            <span class="tag orange">GAP</span>
+            <span class="tag green">HIGH OPPORTUNITY</span>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title"><span class="dot dot-green"></span>Hinglish Content</div>
+          <p style="font-size:13px;color:var(--muted);margin-bottom:10px;">Zero competitors produce blog content in
+            Hinglish patterns. "Class 10 maths weak hai kya kare" type queries have real volume and zero optimised
+            content.</p>
+          <div class="tags">
+            <span class="tag orange">GAP</span>
+            <span class="tag">CREATIVE EDGE</span>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title"><span class="dot dot-orange"></span>Doubt-Solving + Interview Combo</div>
+          <p style="font-size:13px;color:var(--muted);margin-bottom:10px;">No platform bridges school doubt-solving →
+            coding → interview prep under one roof. Position as the full-stack learning journey platform.</p>
+          <div class="tags">
+            <span class="tag orange">GAP</span>
+            <span class="tag green">POSITIONING EDGE</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="insight">
+        <strong>Key Takeaway:</strong> The market is bifurcated — either big generic platforms (Vedantu, Byju's) or
+        hyperlocal offline tutors. The online, affordable, city-specific, 1-on-1 with coding slot is genuinely empty.
+        That's the positioning.
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════
+     SECTION 2: KEYWORD RESEARCH
+════════════════════════════════════════════ -->
+    <div class="section" id="s2">
+      <div class="section-header">
+        <span class="section-num">02</span>
+        <h2 class="section-title">Keyword Research</h2>
+      </div>
+
+      <div class="sub-h">Primary Keywords — High Volume</div>
+      <div class="table-wrap">
+        <table class="kw-table">
+          <thead>
+            <tr>
+              <th>Keyword</th>
+              <th>Est. Volume/mo</th>
+              <th>Difficulty</th>
+              <th>Intent</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>online tuition for class 10</td>
+              <td class="vol high">60K–90K</td>
+              <td class="diff hard">Hard</td>
+              <td><span class="intent-badge intent-C">Commercial</span></td>
+            </tr>
+            <tr>
+              <td>online math tutor India</td>
+              <td class="vol high">30K–50K</td>
+              <td class="diff hard">Hard</td>
+              <td><span class="intent-badge intent-C">Commercial</span></td>
+            </tr>
+            <tr>
+              <td>coding classes for beginners India</td>
+              <td class="vol med">10K–20K</td>
+              <td class="diff med">Medium</td>
+              <td><span class="intent-badge intent-C">Commercial</span></td>
+            </tr>
+            <tr>
+              <td>online science tuition class 9</td>
+              <td class="vol med">15K–25K</td>
+              <td class="diff med">Medium</td>
+              <td><span class="intent-badge intent-C">Commercial</span></td>
+            </tr>
+            <tr>
+              <td>doubt solving app online</td>
+              <td class="vol med">12K–18K</td>
+              <td class="diff med">Medium</td>
+              <td><span class="intent-badge intent-C">Commercial</span></td>
+            </tr>
+            <tr>
+              <td>Python course online India</td>
+              <td class="vol high">40K–70K</td>
+              <td class="diff hard">Hard</td>
+              <td><span class="intent-badge intent-C">Commercial</span></td>
+            </tr>
+            <tr>
+              <td>private online tutor for class 8</td>
+              <td class="vol med">8K–15K</td>
+              <td class="diff med">Medium</td>
+              <td><span class="intent-badge intent-T">Transactional</span></td>
+            </tr>
+            <tr>
+              <td>learn MERN stack online</td>
+              <td class="vol med">5K–10K</td>
+              <td class="diff med">Medium</td>
+              <td><span class="intent-badge intent-C">Commercial</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="sub-h">Long-Tail Keywords — High Intent, Low Competition (TARGET THESE FIRST)</div>
+      <div class="table-wrap">
+        <table class="kw-table">
+          <thead>
+            <tr>
+              <th>Keyword</th>
+              <th>Est. Volume/mo</th>
+              <th>Difficulty</th>
+              <th>Intent</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1 on 1 online math tuition class 9 India</td>
+              <td class="vol low">500–2K</td>
+              <td class="diff easy">Easy</td>
+              <td><span class="intent-badge intent-T">Transactional</span></td>
+            </tr>
+            <tr>
+              <td>online doubt solving for class 10 maths</td>
+              <td class="vol low">1K–3K</td>
+              <td class="diff easy">Easy</td>
+              <td><span class="intent-badge intent-T">Transactional</span></td>
+            </tr>
+            <tr>
+              <td>Python classes for class 8 students India</td>
+              <td class="vol low">300–800</td>
+              <td class="diff easy">Easy</td>
+              <td><span class="intent-badge intent-T">Transactional</span></td>
+            </tr>
+            <tr>
+              <td>affordable online tutor for science class 7</td>
+              <td class="vol low">400–1K</td>
+              <td class="diff easy">Easy</td>
+              <td><span class="intent-badge intent-T">Transactional</span></td>
+            </tr>
+            <tr>
+              <td>book free demo class online tuition India</td>
+              <td class="vol low">200–600</td>
+              <td class="diff easy">Easy</td>
+              <td><span class="intent-badge intent-T">Transactional</span></td>
+            </tr>
+            <tr>
+              <td>C++ for beginners online course India 2024</td>
+              <td class="vol low">800–2K</td>
+              <td class="diff easy">Easy</td>
+              <td><span class="intent-badge intent-C">Commercial</span></td>
+            </tr>
+            <tr>
+              <td>technical interview preparation online India</td>
+              <td class="vol med">3K–6K</td>
+              <td class="diff med">Medium</td>
+              <td><span class="intent-badge intent-C">Commercial</span></td>
+            </tr>
+            <tr>
+              <td>how to prepare for coding interview from scratch</td>
+              <td class="vol med">2K–5K</td>
+              <td class="diff easy">Easy</td>
+              <td><span class="intent-badge intent-I">Informational</span></td>
+            </tr>
+            <tr>
+              <td>class 6 maths online tuition CBSE</td>
+              <td class="vol low">600–1.5K</td>
+              <td class="diff easy">Easy</td>
+              <td><span class="intent-badge intent-C">Commercial</span></td>
+            </tr>
+            <tr>
+              <td>MERN stack course for freshers India</td>
+              <td class="vol low">1K–3K</td>
+              <td class="diff easy">Easy</td>
+              <td><span class="intent-badge intent-C">Commercial</span></td>
+            </tr>
+            <tr>
+              <td>online chemistry tutor class 11 CBSE affordable</td>
+              <td class="vol low">400–1K</td>
+              <td class="diff easy">Easy</td>
+              <td><span class="intent-badge intent-T">Transactional</span></td>
+            </tr>
+            <tr>
+              <td>doubt solving session online one on one</td>
+              <td class="vol low">500–1.2K</td>
+              <td class="diff easy">Easy</td>
+              <td><span class="intent-badge intent-T">Transactional</span></td>
+            </tr>
+            <tr>
+              <td>Java programming classes for beginners India</td>
+              <td class="vol low">2K–4K</td>
+              <td class="diff easy">Easy</td>
+              <td><span class="intent-badge intent-C">Commercial</span></td>
+            </tr>
+            <tr>
+              <td>best online tuition for weak students class 10</td>
+              <td class="vol low">600–2K</td>
+              <td class="diff easy">Easy</td>
+              <td><span class="intent-badge intent-C">Commercial</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="sub-h">Location-Based Keywords (North India Focus)</div>
+      <div class="table-wrap">
+        <table class="kw-table">
+          <thead>
+            <tr>
+              <th>Keyword</th>
+              <th>Volume/mo</th>
+              <th>Difficulty</th>
+              <th>Intent</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>online tuition in Kanpur</td>
+              <td class="vol low">500–1.5K</td>
+              <td class="diff easy">Easy</td>
+              <td><span class="intent-badge intent-T">Transactional</span></td>
+            </tr>
+            <tr>
+              <td>maths tutor online Lucknow</td>
+              <td class="vol low">300–800</td>
+              <td class="diff easy">Easy</td>
+              <td><span class="intent-badge intent-T">Transactional</span></td>
+            </tr>
+            <tr>
+              <td>online coding classes Delhi students</td>
+              <td class="vol low">800–2K</td>
+              <td class="diff easy">Easy</td>
+              <td><span class="intent-badge intent-C">Commercial</span></td>
+            </tr>
+            <tr>
+              <td>private tutor for class 9 Noida</td>
+              <td class="vol low">400–1K</td>
+              <td class="diff easy">Easy</td>
+              <td><span class="intent-badge intent-T">Transactional</span></td>
+            </tr>
+            <tr>
+              <td>online tuition Agra class 10</td>
+              <td class="vol low">200–500</td>
+              <td class="diff easy">Easy</td>
+              <td><span class="intent-badge intent-T">Transactional</span></td>
+            </tr>
+            <tr>
+              <td>best online maths tutor Allahabad</td>
+              <td class="vol low">200–500</td>
+              <td class="diff easy">Easy</td>
+              <td><span class="intent-badge intent-C">Commercial</span></td>
+            </tr>
+            <tr>
+              <td>science teacher online Gurgaon class 8</td>
+              <td class="vol low">300–700</td>
+              <td class="diff easy">Easy</td>
+              <td><span class="intent-badge intent-C">Commercial</span></td>
+            </tr>
+            <tr>
+              <td>coding classes Chandigarh beginners</td>
+              <td class="vol low">300–700</td>
+              <td class="diff easy">Easy</td>
+              <td><span class="intent-badge intent-C">Commercial</span></td>
+            </tr>
+            <tr>
+              <td>online tuition Jaipur CBSE class 9</td>
+              <td class="vol low">300–600</td>
+              <td class="diff easy">Easy</td>
+              <td><span class="intent-badge intent-T">Transactional</span></td>
+            </tr>
+            <tr>
+              <td>UP board science tutor online</td>
+              <td class="vol low">400–1K</td>
+              <td class="diff easy">Easy</td>
+              <td><span class="intent-badge intent-C">Commercial</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="sub-h">Keywords by Subject Segment</div>
+      <div class="two-col">
+        <div class="card">
+          <div class="card-title"><span class="dot dot-blue"></span>School Subjects (Class 5–10)</div>
+          <ul style="list-style:none;font-size:13px;line-height:2.2;">
+            <li><span class="gap-badge green">Maths</span> online maths tutor class 8 CBSE</li>
+            <li><span class="gap-badge green">Maths</span> class 10 maths doubt solving online</li>
+            <li><span class="gap-badge">Science</span> science tuition class 9 NCERT</li>
+            <li><span class="gap-badge">Science</span> online biology teacher class 10</li>
+            <li><span class="gap-badge orange">Physics</span> physics tutor for class 9 online India</li>
+            <li><span class="gap-badge orange">Physics</span> class 10 physics doubt clear karna hai</li>
+            <li><span class="gap-badge">Chemistry</span> chemistry online class 10 CBSE tutor</li>
+            <li><span class="gap-badge green">General</span> NCERT solutions doubt solving class 7</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="card-title"><span class="dot dot-red"></span>Coding Courses</div>
+          <ul style="list-style:none;font-size:13px;line-height:2.2;">
+            <li><span class="gap-badge">C++</span> C++ for beginners online India</li>
+            <li><span class="gap-badge">C++</span> C++ data structures online course</li>
+            <li><span class="gap-badge orange">Java</span> Java full course for beginners India</li>
+            <li><span class="gap-badge orange">Java</span> core Java online classes India</li>
+            <li><span class="gap-badge green">Python</span> Python programming for students India</li>
+            <li><span class="gap-badge green">Python</span> Python for data science beginners India</li>
+            <li><span class="gap-badge">MERN</span> MERN stack online course India 2025</li>
+            <li><span class="gap-badge">MERN</span> full stack developer course React Node.js</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:0">
+        <div class="card-title"><span class="dot dot-green"></span>Interview Preparation Keywords</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:13px;line-height:2.2;">
+          <div><span class="gap-badge orange">High Vol</span> technical interview preparation online</div>
+          <div><span class="gap-badge orange">High Vol</span> DSA interview prep online India</div>
+          <div><span class="gap-badge">Medium</span> coding interview practice platform India</div>
+          <div><span class="gap-badge">Medium</span> system design interview course India</div>
+          <div><span class="gap-badge green">Long-tail</span> Java interview questions practice 1-on-1</div>
+          <div><span class="gap-badge green">Long-tail</span> mock technical interview online India</div>
+          <div><span class="gap-badge green">Long-tail</span> how to crack coding interview for freshers</div>
+          <div><span class="gap-badge green">Long-tail</span> FAANG interview prep online India affordable</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════
+     SECTION 3: GEO OPTIMIZATION
+════════════════════════════════════════════ -->
+    <div class="section" id="s3">
+      <div class="section-header">
+        <span class="section-num">03</span>
+        <h2 class="section-title">GEO Optimization Strategy</h2>
+      </div>
+
+      <div class="insight green">
+        <strong>Core GEO principle:</strong> Google serves geo-intent pages for queries like "online tutor Kanpur" even
+        if it's an online service. City-specific landing pages with local signals (city name, pincode mentions, UP
+        board/CBSE context, local parent testimonials) rank disproportionately well against national brands.
+      </div>
+
+      <div class="sub-h">Priority City Pages — Tier Ranking</div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Tier</th>
+              <th>City</th>
+              <th>State</th>
+              <th>Why Priority</th>
+              <th>Anchor Keyword</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>T1</strong></td>
+              <td>Delhi / NCR</td>
+              <td>Delhi</td>
+              <td>Highest student density, CBSE stronghold, digital adoption</td>
+              <td>online tuition Delhi CBSE class 10</td>
+            </tr>
+            <tr>
+              <td><strong>T1</strong></td>
+              <td>Lucknow</td>
+              <td>UP</td>
+              <td>State capital, CBSE + UP Board overlap, growing edtech demand</td>
+              <td>online tutor Lucknow class 9</td>
+            </tr>
+            <tr>
+              <td><strong>T1</strong></td>
+              <td>Kanpur</td>
+              <td>UP</td>
+              <td>Founder's city — local trust advantage, underserved market</td>
+              <td>online tuition Kanpur maths science</td>
+            </tr>
+            <tr>
+              <td><strong>T1</strong></td>
+              <td>Noida / Gurgaon</td>
+              <td>UP / HR</td>
+              <td>Tech-savvy parents, high ARPU, coding demand strong</td>
+              <td>coding classes Noida online 1-on-1</td>
+            </tr>
+            <tr>
+              <td><strong>T2</strong></td>
+              <td>Agra</td>
+              <td>UP</td>
+              <td>Large student population, low competition for online tuition</td>
+              <td>tuition online Agra class 8</td>
+            </tr>
+            <tr>
+              <td><strong>T2</strong></td>
+              <td>Allahabad / Prayagraj</td>
+              <td>UP</td>
+              <td>Education city (coaching hub), competitive exam awareness</td>
+              <td>online coaching Prayagraj class 10</td>
+            </tr>
+            <tr>
+              <td><strong>T2</strong></td>
+              <td>Jaipur</td>
+              <td>Rajasthan</td>
+              <td>Large CBSE base, Kota coaching culture creates online demand</td>
+              <td>online tuition Jaipur class 9 maths</td>
+            </tr>
+            <tr>
+              <td><strong>T2</strong></td>
+              <td>Chandigarh</td>
+              <td>Punjab/HR</td>
+              <td>High income, parents willing to pay, coding interest high</td>
+              <td>Python coding class Chandigarh online</td>
+            </tr>
+            <tr>
+              <td><strong>T3</strong></td>
+              <td>Varanasi, Meerut, Patna, Ludhiana</td>
+              <td>Various</td>
+              <td>Long-tail city pages, low competition, growing penetration</td>
+              <td>[city] + online + subject + class</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="sub-h">City Landing Page Template Structure</div>
+      <div class="card">
+        <div
+          style="font-family:'DM Mono',monospace;font-size:13px;line-height:2;background:#f8f7f4;padding:16px;border:1px solid var(--border);">
+          <div style="color:var(--accent);font-weight:600;">URL: /tuition/[city-slug] (e.g., /tuition/kanpur)</div>
+          <br>
+          <div><strong>H1:</strong> Online 1-on-1 Tuition in [City] — Maths, Science & Coding (Class 5–10)</div>
+          <div><strong>H2 blocks:</strong></div>
+          <div style="padding-left:20px;color:var(--accent2);">
+            → Why [City] students choose us<br>
+            → Subjects available in [City]<br>
+            → Meet your tutor (credibility section)<br>
+            → Pricing for [City] families<br>
+            → Testimonials from [City] parents<br>
+            → FAQs specific to [City] (CBSE vs UP Board, etc.)<br>
+            → CTA: Book a Free Demo Class from [City]
+          </div>
+          <br>
+          <div><strong>Local signals to include:</strong></div>
+          <div style="padding-left:20px;color:var(--muted);">
+            Mention city, nearby areas, board type prevalent, local exam boards,<br>
+            regional school names, local events (UP Board results, CBSE date sheet release)
+          </div>
+        </div>
+      </div>
+
+      <div class="sub-h">Hinglish & Regional Language Patterns</div>
+      <div class="card-grid">
+        <div class="card">
+          <div class="card-title"><span class="dot dot-red"></span>Hinglish Search Patterns</div>
+          <ul style="list-style:none;font-size:13px;line-height:2.4;">
+            <li>🔍 "class 10 maths weak hai help chahiye"</li>
+            <li>🔍 "online padhai ghar pe kaise kare"</li>
+            <li>🔍 "coding sikhna hai kahan se shuru kare"</li>
+            <li>🔍 "science doubt clear karna hai online"</li>
+            <li>🔍 "UP board class 10 maths tuition"</li>
+            <li>🔍 "Hindi medium coding class"</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="card-title"><span class="dot dot-blue"></span>Content Strategy for Hinglish</div>
+          <ul class="styled">
+            <li>Write blog posts with Hinglish titles ("Class 10 Maths Fail Se Pass Kaise Hoon")</li>
+            <li>FAQs in Hinglish on city pages for conversational search</li>
+            <li>YouTube shorts in Hindi → embed on blog pages for dwell time</li>
+            <li>WhatsApp CTA copy in Hindi ("Free Demo Book Karo Aaj Hi")</li>
+            <li>Meta descriptions in mix: "India's top tutors | Class 5-10 | Coding | घर बैठे पढ़ो"</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="sub-h">Technical GEO Signals Checklist</div>
+      <div class="two-col">
+        <div class="card">
+          <div class="card-title"><span class="dot dot-green"></span>On-Page GEO Signals</div>
+          <ul class="styled">
+            <li>hreflang="en-IN" on all pages</li>
+            <li>City name in title tag, H1, first paragraph</li>
+            <li>Schema.org LocalBusiness or EducationalOrganization with addressRegion: UP</li>
+            <li>Mention PIN codes and area names naturally in content</li>
+            <li>Embed Google Map widget on city pages</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="card-title"><span class="dot dot-blue"></span>Off-Page GEO Signals</div>
+          <ul class="styled">
+            <li>Google Business Profile (even for online business) — list all service areas</li>
+            <li>Register on JustDial, Sulekha with North India cities</li>
+            <li>Get listed on city-specific Facebook education groups</li>
+            <li>Local backlinks: UP/Delhi education blogs, college websites, coaching directories</li>
+            <li>Guest post on Hindi education YouTube channels' community posts</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════
+     SECTION 4: AUDIENCE PSYCHOLOGY
+════════════════════════════════════════════ -->
+    <div class="section" id="s4">
+      <div class="section-header">
+        <span class="section-num">04</span>
+        <h2 class="section-title">Audience Psychology</h2>
+      </div>
+
+      <div class="pain-grid">
+        <div class="pain-card" style="border-top:3px solid var(--accent);">
+          <h4>⚡ Student Pain Points</h4>
+          <ul>
+            <li>Scared of board exams — maths/science phobia</li>
+            <li>"My teacher moves too fast in school"</li>
+            <li>Ashamed to ask doubts in class (peer judgment)</li>
+            <li>Wants to learn coding but "don't know where to start"</li>
+            <li>Feels offline coaching is boring / time-wasting</li>
+            <li>Fear: "Am I too behind to catch up?"</li>
+            <li>Wants personal attention, not recorded videos</li>
+            <li>Competitive pressure from friends / relatives</li>
+          </ul>
+        </div>
+        <div class="pain-card" style="border-top:3px solid var(--accent2);">
+          <h4>👨‍👩‍👧 Parent Pain Points</h4>
+          <ul>
+            <li>Distrust of online platforms (Byju's refund nightmare)</li>
+            <li>Fear of paying lakhs with no results guarantee</li>
+            <li>Wants to see improvement in 1–2 months, not a year</li>
+            <li>"Kaun padha raha hai mera bachcha?" (teacher quality)</li>
+            <li>Safety concern — who is on the other end of the camera?</li>
+            <li>Affordability vs quality tradeoff anxiety</li>
+            <li>Peer pressure from other parents ("unka bachcha IIT jaayega")</li>
+            <li>Wants WhatsApp updates, not app dashboards</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="sub-h">Messaging Angles That Convert</div>
+      <div class="card-grid">
+        <div class="card" style="border-top:3px solid var(--accent);">
+          <div class="card-title"><span class="dot dot-red"></span>For Students — Aspiration + Ease</div>
+          <ul class="styled">
+            <li><strong>"Ask anything, no judgment"</strong> — doubt-solving safety signal</li>
+            <li><strong>"Learn at your speed"</strong> — contrast with school's pace</li>
+            <li><strong>"Your personal tutor, not a YouTube video"</strong> — 1-on-1 differentiation</li>
+            <li><strong>"From weak to confident in 30 days"</strong> — fast win promise</li>
+            <li><strong>"Coding sikhne ka sahi time ab hai"</strong> — urgency for coding</li>
+          </ul>
+        </div>
+        <div class="card" style="border-top:3px solid var(--accent2);">
+          <div class="card-title"><span class="dot dot-blue"></span>For Parents — Trust + Results</div>
+          <ul class="styled">
+            <li><strong>"See progress in 4 weeks or full refund"</strong> — removes risk</li>
+            <li><strong>"Verified tutors, background checked"</strong> — safety</li>
+            <li><strong>"Weekly progress report on WhatsApp"</strong> — familiar channel</li>
+            <li><strong>"₹X per session — cheaper than offline tuition"</strong> — affordability frame</li>
+            <li><strong>"Free first class — no card required"</strong> — zero commitment entry</li>
+          </ul>
+        </div>
+        <div class="card" style="border-top:3px solid var(--accent3);">
+          <div class="card-title"><span class="dot dot-green"></span>For Coding Aspirants — Career Frame</div>
+          <ul class="styled">
+            <li><strong>"First job ready in 6 months"</strong> — outcome clarity</li>
+            <li><strong>"Practice real interview questions with a mentor"</strong> — relevance</li>
+            <li><strong>"Start from zero, land a job"</strong> — beginner-friendly</li>
+            <li><strong>"One tutor who knows your weak spots"</strong> — personalization</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════
+     SECTION 5: WEBSITE ARCHITECTURE
+════════════════════════════════════════════ -->
+    <div class="section" id="s5">
+      <div class="section-header">
+        <span class="section-num">05</span>
+        <h2 class="section-title">Website Architecture (SEO-First)</h2>
+      </div>
+
+      <div class="arch-tree">
+        <span class="l0">🌐 [domain].com/</span>
+        <span class="l1">├── <span style="color:#f87171">Home</span> <span class="comment">— Brand hub, trust signals,
+            featured courses, CTA</span></span>
+
+        <span class="l1">├── <span style="color:#93c5fd">tuition/</span> <span class="comment">— School subjects hub
+            page</span></span>
+        <span class="l2">├── class-5/ to class-10/ <span class="comment">— Individual class pages (NCERT/CBSE/UP
+            Board)</span></span>
+        <span class="l2">├── maths/ <span class="comment">— Maths tuition pillar page</span></span>
+        <span class="l2">├── science/ <span class="comment">— Science tuition pillar page</span></span>
+        <span class="l2">├── physics/ chemistry/ biology/ <span class="comment">— Subject-specific pages</span></span>
+        <span class="l2">└── doubt-solving/ <span class="comment">— Standalone doubt-solving product page</span></span>
+
+        <span class="l1">├── <span style="color:#86efac">coding/</span> <span class="comment">— Coding hub
+            page</span></span>
+        <span class="l2">├── cpp/ <span class="comment">— C++ course page</span></span>
+        <span class="l2">├── java/ <span class="comment">— Java course page</span></span>
+        <span class="l2">├── python/ <span class="comment">— Python course page</span></span>
+        <span class="l2">├── mern-stack/ <span class="comment">— MERN full-stack page</span></span>
+        <span class="l2">└── for-students/ <span class="comment">— Coding for school kids (Class 6-10)
+            page</span></span>
+
+        <span class="l1">├── <span style="color:#fcd34d">interview-prep/</span> <span class="comment">— Interview prep
+            hub</span></span>
+        <span class="l2">├── technical/ <span class="comment">— Technical rounds prep</span></span>
+        <span class="l2">├── dsa/ <span class="comment">— DSA-focused prep</span></span>
+        <span class="l2">└── mock-interview/ <span class="comment">— 1-on-1 mock interview sessions</span></span>
+
+        <span class="l1">├── <span style="color:#c4b5fd">locations/</span> <span class="comment">— GEO landing page
+            hub</span></span>
+        <span class="l2">├── delhi/ lucknow/ kanpur/ noida/ <span class="comment">— Tier 1 city pages</span></span>
+        <span class="l2">├── agra/ jaipur/ chandigarh/ gurgaon/ <span class="comment">— Tier 2 city pages</span></span>
+        <span class="l2">└── [city]/[subject]/ <span class="comment">— Hyper-targeted combos:
+            /locations/kanpur/maths/</span></span>
+
+        <span class="l1">├── <span style="color:#fb923c">pricing/</span> <span class="comment">— Transparent pricing
+            page (trust + transactional SEO)</span></span>
+        <span class="l1">├── <span style="color:#fb923c">book-demo/</span> <span class="comment">— Dedicated CTA landing
+            page</span></span>
+        <span class="l1">├── <span style="color:#fb923c">about/</span> <span class="comment">— Founder story, tutor
+            vetting process, trust signals</span></span>
+        <span class="l1">├── <span style="color:#fb923c">tutors/</span> <span class="comment">— Tutor profiles (SEO:
+            "name + subject + tutor" searches)</span></span>
+        <span class="l1">├── <span style="color:#34d399">blog/</span> <span class="comment">— SEO content engine (see
+            Section 6)</span></span>
+        <span class="l2">├── /class-10-maths-tips/</span>
+        <span class="l2">├── /python-for-beginners-india/</span>
+        <span class="l2">└── [20+ posts per keyword cluster]</span>
+        <span class="l1">├── <span style="color:#fb923c">resources/</span> <span class="comment">— Lead magnets, free
+            PDFs, mock tests (email capture)</span></span>
+        <span class="l1">└── <span style="color:#fb923c">reviews/</span> <span class="comment">— Testimonials hub (trust
+            page + schema reviews markup)</span></span>
+      </div>
+
+      <div class="insight" style="margin-top:20px;">
+        <strong>Why this architecture wins:</strong> Each node is a targetable URL with its own keyword cluster. The
+        location × subject matrix (e.g., <code>/locations/kanpur/maths/</code>) creates hundreds of rankable,
+        low-competition pages that large platforms ignore.
+      </div>
+
+      <div class="sub-h">Critical Page SEO Explanations</div>
+      <div class="card-grid">
+        <div class="card">
+          <div class="card-title"><span class="dot dot-red"></span>/doubt-solving/ Page</div>
+          <p style="font-size:13px;color:var(--muted);">Standalone page targeting "doubt solving online India" — a
+            high-intent query with no dedicated product page on most platforms. This page alone can capture 5K–15K
+            visits/month at low competition.</p>
+        </div>
+        <div class="card">
+          <div class="card-title"><span class="dot dot-blue"></span>/coding/for-students/ Page</div>
+          <p style="font-size:13px;color:var(--muted);">Unique positioning page for "coding for school students India" —
+            not WhiteHatJr's scratch-coding, not CodingNinjas' college DSA. This gap page targets a real but underserved
+            audience.</p>
+        </div>
+        <div class="card">
+          <div class="card-title"><span class="dot dot-green"></span>/tutors/ Profile Pages</div>
+          <p style="font-size:13px;color:var(--muted);">Individual tutor profile pages rank for "tutor name + subject"
+            searches. Parents search for specific tutors after word-of-mouth. These pages build trust and create
+            backlink-worthy authority.</p>
+        </div>
+        <div class="card">
+          <div class="card-title"><span class="dot dot-orange"></span>/pricing/ Page</div>
+          <p style="font-size:13px;color:var(--muted);">Dedicated pricing page captures "online tuition fees India"
+            queries. Transparent pricing is a major trust signal. Most competitors hide pricing — being transparent is a
+            conversion differentiator.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════
+     SECTION 6: CONTENT STRATEGY
+════════════════════════════════════════════ -->
+    <div class="section" id="s6">
+      <div class="section-header">
+        <span class="section-num">06</span>
+        <h2 class="section-title">Content Strategy</h2>
+      </div>
+
+      <div class="sub-h">20 Blog Topics (SEO-Focused)</div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Title</th>
+              <th>Target Keyword</th>
+              <th>Intent</th>
+              <th>Est. Volume</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1</td>
+              <td>How to Score 90+ in Class 10 Maths CBSE: Complete Study Guide</td>
+              <td>class 10 maths score 90</td>
+              <td><span class="intent-badge intent-I">Info</span></td>
+              <td class="vol med">8K–15K</td>
+            </tr>
+            <tr>
+              <td>2</td>
+              <td>Best Online Tuition Platforms in India 2025: Honest Comparison</td>
+              <td>best online tuition India 2025</td>
+              <td><span class="intent-badge intent-C">Commercial</span></td>
+              <td class="vol med">5K–12K</td>
+            </tr>
+            <tr>
+              <td>3</td>
+              <td>Python vs Java vs C++: Which Should a Beginner Learn First in India?</td>
+              <td>Python vs Java for beginners India</td>
+              <td><span class="intent-badge intent-I">Info</span></td>
+              <td class="vol med">6K–10K</td>
+            </tr>
+            <tr>
+              <td>4</td>
+              <td>Complete Roadmap to Learn MERN Stack from Zero (2025 India Edition)</td>
+              <td>MERN stack roadmap India</td>
+              <td><span class="intent-badge intent-I">Info</span></td>
+              <td class="vol med">4K–8K</td>
+            </tr>
+            <tr>
+              <td>5</td>
+              <td>Class 10 Science Chapter-wise Important Questions with Answers</td>
+              <td>class 10 science important questions</td>
+              <td><span class="intent-badge intent-I">Info</span></td>
+              <td class="vol high">20K–40K</td>
+            </tr>
+            <tr>
+              <td>6</td>
+              <td>How to Prepare for a Technical Interview from Scratch (India 2025)</td>
+              <td>technical interview preparation India</td>
+              <td><span class="intent-badge intent-C">Commercial</span></td>
+              <td class="vol med">5K–10K</td>
+            </tr>
+            <tr>
+              <td>7</td>
+              <td>Online Tuition vs Offline Tuition: Which is Better for Your Child?</td>
+              <td>online vs offline tuition India</td>
+              <td><span class="intent-badge intent-I">Info</span></td>
+              <td class="vol med">3K–6K</td>
+            </tr>
+            <tr>
+              <td>8</td>
+              <td>How to Learn Coding at Home as a Complete Beginner (India Guide)</td>
+              <td>learn coding at home India</td>
+              <td><span class="intent-badge intent-I">Info</span></td>
+              <td class="vol med">8K–14K</td>
+            </tr>
+            <tr>
+              <td>9</td>
+              <td>Class 9 Physics: Why Students Fail and How to Fix It Fast</td>
+              <td>class 9 physics difficult topics</td>
+              <td><span class="intent-badge intent-I">Info</span></td>
+              <td class="vol med">4K–7K</td>
+            </tr>
+            <tr>
+              <td>10</td>
+              <td>Top 50 Java Interview Questions (With Answers) for Freshers 2025</td>
+              <td>Java interview questions freshers India</td>
+              <td><span class="intent-badge intent-C">Commercial</span></td>
+              <td class="vol med">10K–20K</td>
+            </tr>
+            <tr>
+              <td>11</td>
+              <td>How Much Does Online Tuition Cost in India? Complete Price Guide</td>
+              <td>online tuition fees India</td>
+              <td><span class="intent-badge intent-C">Commercial</span></td>
+              <td class="vol med">3K–7K</td>
+            </tr>
+            <tr>
+              <td>12</td>
+              <td>5 Signs Your Child Needs a Private Tutor (And What To Do)</td>
+              <td>when to hire private tutor India</td>
+              <td><span class="intent-badge intent-I">Info</span></td>
+              <td class="vol low">1K–3K</td>
+            </tr>
+            <tr>
+              <td>13</td>
+              <td>Class 8 Maths: Complete NCERT Solutions with Explanation</td>
+              <td>class 8 maths NCERT solutions</td>
+              <td><span class="intent-badge intent-I">Info</span></td>
+              <td class="vol high">30K–50K</td>
+            </tr>
+            <tr>
+              <td>14</td>
+              <td>React.js vs Vue.js in 2025: Which to Learn for a Job in India?</td>
+              <td>React vs Vue 2025 India</td>
+              <td><span class="intent-badge intent-I">Info</span></td>
+              <td class="vol med">3K–5K</td>
+            </tr>
+            <tr>
+              <td>15</td>
+              <td>DSA Roadmap for Beginners: How to Start from Scratch in 2025</td>
+              <td>DSA roadmap beginners India</td>
+              <td><span class="intent-badge intent-I">Info</span></td>
+              <td class="vol med">8K–15K</td>
+            </tr>
+            <tr>
+              <td>16</td>
+              <td>Best Time to Study for Class 10 Boards: Science-Backed Guide</td>
+              <td>best study schedule class 10 boards</td>
+              <td><span class="intent-badge intent-I">Info</span></td>
+              <td class="vol low">2K–5K</td>
+            </tr>
+            <tr>
+              <td>17</td>
+              <td>How to Clear Doubts Fast in Maths and Science (Proven Methods)</td>
+              <td>how to clear maths doubts online</td>
+              <td><span class="intent-badge intent-I">Info</span></td>
+              <td class="vol low">2K–4K</td>
+            </tr>
+            <tr>
+              <td>18</td>
+              <td>Can a Class 6 Student Learn Python? (Honest Assessment + Plan)</td>
+              <td>Python for class 6 students India</td>
+              <td><span class="intent-badge intent-I">Info</span></td>
+              <td class="vol low">500–1.5K</td>
+            </tr>
+            <tr>
+              <td>19</td>
+              <td>UP Board Class 10 Maths 2025: Syllabus, Important Topics & Tips</td>
+              <td>UP board class 10 maths 2025</td>
+              <td><span class="intent-badge intent-C">Commercial</span></td>
+              <td class="vol med">5K–10K</td>
+            </tr>
+            <tr>
+              <td>20</td>
+              <td>Online Tuition in Lucknow: How to Find the Right Tutor for Your Child</td>
+              <td>online tuition Lucknow</td>
+              <td><span class="intent-badge intent-C">Commercial</span></td>
+              <td class="vol low">600–1.5K</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="sub-h">10 High-Converting Landing Page Ideas</div>
+      <div class="card-grid">
+        <div class="card">
+          <div class="card-title"><span class="dot dot-red"></span>Free Demo Class Landing Page</div>
+          <p style="font-size:13px;color:var(--muted);">URL: /free-demo-class/ — Single-purpose conversion page. No
+            navigation. Just value prop + tutor photos + form. Target: "free online tuition demo India"</p>
+        </div>
+        <div class="card">
+          <div class="card-title"><span class="dot dot-blue"></span>Class 10 Board Crash Course</div>
+          <p style="font-size:13px;color:var(--muted);">URL: /class-10-board-prep/ — Seasonal urgency page (Oct–Feb).
+            Target parents searching during exam season. "Class 10 board exam preparation online"</p>
+        </div>
+        <div class="card">
+          <div class="card-title"><span class="dot dot-green"></span>Coding for School Students</div>
+          <p style="font-size:13px;color:var(--muted);">URL: /coding/for-school-students/ — Unique positioning. "My
+            12-year-old wants to learn coding" — target parents. Highlight Python as first language.</p>
+        </div>
+        <div class="card">
+          <div class="card-title"><span class="dot dot-orange"></span>Technical Interview Bootcamp</div>
+          <p style="font-size:13px;color:var(--muted);">URL: /interview-prep/bootcamp/ — Outcome-focused. Show placement
+            stats, mock interview format, money-back if no improvement.</p>
+        </div>
+        <div class="card">
+          <div class="card-title"><span class="dot dot-red"></span>Doubt-Solving on Demand</div>
+          <p style="font-size:13px;color:var(--muted);">URL: /doubt-solving/ — Targets high-urgency query. "I need my
+            doubt solved NOW" — position as Zomato for academic doubts. Pay-per-session model.</p>
+        </div>
+        <div class="card">
+          <div class="card-title"><span class="dot dot-blue"></span>MERN Stack in 6 Months</div>
+          <p style="font-size:13px;color:var(--muted);">URL: /coding/mern-stack/ — Outcome landing page. "From beginner
+            to job-ready React+Node developer in 6 months." Show project portfolio outcomes.</p>
+        </div>
+        <div class="card">
+          <div class="card-title"><span class="dot dot-green"></span>[City]-Specific Pages (x10)</div>
+          <p style="font-size:13px;color:var(--muted);">URL: /tuition/kanpur/, /tuition/delhi/ etc. — GEO-targeted. City
+            name in H1, local testimonials, local board context (CBSE/UP Board).</p>
+        </div>
+        <div class="card">
+          <div class="card-title"><span class="dot dot-orange"></span>For Parents Landing Page</div>
+          <p style="font-size:13px;color:var(--muted);">URL: /for-parents/ — Trust-focused. Tutor vetting process,
+            safety, WhatsApp updates, refund policy. Converts skeptical parents who Google "safe online tuition for
+            kids".</p>
+        </div>
+        <div class="card">
+          <div class="card-title"><span class="dot dot-red"></span>Summer Coding Camp</div>
+          <p style="font-size:13px;color:var(--muted);">URL: /summer-coding-camp/ — Seasonal page (April–June). "Kids
+            Summer Coding Camp Online India 2025." High search volume in April–May.</p>
+        </div>
+        <div class="card">
+          <div class="card-title"><span class="dot dot-blue"></span>Affordable Tuition Page</div>
+          <p style="font-size:13px;color:var(--muted);">URL: /affordable-online-tuition/ — Targets price-sensitive
+            parents. Show per-session pricing vs monthly offline tuition. "Less than ₹500 per class."</p>
+        </div>
+      </div>
+
+      <div class="sub-h">5 Lead Magnet Ideas (Email Capture)</div>
+      <div class="card-grid">
+        <div class="card" style="background:#fafaf8;">
+          <div class="card-title">📄 Lead Magnet 1</div>
+          <div class="brand-name" style="font-size:16px;">Class 10 Board Exam Formula Sheet</div>
+          <div class="brand-why">PDF: All key formulas for Maths + Science in one page. Massive download demand in
+            Jan–March. Captures parent email. CTA: "Free Download + Get 1 Free Class"</div>
+        </div>
+        <div class="card" style="background:#fafaf8;">
+          <div class="card-title">📝 Lead Magnet 2</div>
+          <div class="brand-name" style="font-size:16px;">Python Beginner Cheat Sheet</div>
+          <div class="brand-why">PDF: "50 Python commands every beginner must know". Captures coding aspirant emails.
+            Leads to Python course demo.</div>
+        </div>
+        <div class="card" style="background:#fafaf8;">
+          <div class="card-title">📊 Lead Magnet 3</div>
+          <div class="brand-name" style="font-size:16px;">Free Mock Test: Class 9/10 Maths</div>
+          <div class="brand-why">20-question timed test with instant scoring. Parents see their child's weak areas and
+            book a session. Highest conversion lead magnet.</div>
+        </div>
+        <div class="card" style="background:#fafaf8;">
+          <div class="card-title">🗺️ Lead Magnet 4</div>
+          <div class="brand-name" style="font-size:16px;">MERN Stack Roadmap 2025 PDF</div>
+          <div class="brand-why">Step-by-step learning path with timelines. Shared widely in student WhatsApp groups.
+            Drives coding course inquiries.</div>
+        </div>
+        <div class="card" style="background:#fafaf8;">
+          <div class="card-title">🎯 Lead Magnet 5</div>
+          <div class="brand-name" style="font-size:16px;">Top 30 Interview Questions PDF</div>
+          <div class="brand-why">"30 technical interview questions asked at TCS, Infosys, Wipro India 2025." Email
+            capture for interview prep course. Fresher segment.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════
+     SECTION 7: CONVERSION STRATEGY
+════════════════════════════════════════════ -->
+    <div class="section" id="s7">
+      <div class="section-header">
+        <span class="section-num">07</span>
+        <h2 class="section-title">Conversion Strategy</h2>
+      </div>
+
+      <div class="sub-h">CTA Architecture (Where + What + Why)</div>
+      <div class="cta-grid">
+        <div class="cta-card">
+          <div class="cta-icon">🎯</div>
+          <h4>Primary CTA</h4>
+          <p>"Book Your Free Demo Class" — Zero commitment. No card. Reduces friction to near zero. Placed hero, sticky
+            nav, and after testimonials.</p>
+        </div>
+        <div class="cta-card">
+          <div class="cta-icon">❓</div>
+          <h4>Secondary CTA</h4>
+          <p>"Solve Your Doubt Now — ₹X/session" — For urgent, transactional users. Pay-per-doubt model. Convert before
+            they leave.</p>
+        </div>
+        <div class="cta-card">
+          <div class="cta-icon">📥</div>
+          <h4>Soft CTA (Email)</h4>
+          <p>"Download Free Formula Sheet" — Captures emails from non-ready visitors. Nurture via WhatsApp or email
+            sequence.</p>
+        </div>
+      </div>
+
+      <div class="sub-h">Trust Signals to Display (Critical for India)</div>
+      <div class="two-col">
+        <div class="card">
+          <div class="card-title"><span class="dot dot-green"></span>Above-the-Fold Trust Signals</div>
+          <ul class="styled">
+            <li>Total students taught counter (e.g., "1,000+ students helped")</li>
+            <li>Average Google/Facebook rating (4.8★ from X reviews)</li>
+            <li>Cities served counter ("Students from 15+ cities")</li>
+            <li>Tutor credentials visible immediately ("IIT/NIT/B.Tech verified")</li>
+            <li>"Featured in" section (if any local coverage, YouTube mentions)</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="card-title"><span class="dot dot-blue"></span>Mid-Page Trust Signals</div>
+          <ul class="styled">
+            <li>Video testimonials from real students/parents (not text only)</li>
+            <li>Before/after results ("Priya went from 45 to 82 in Maths in 6 weeks")</li>
+            <li>Tutor profile with photo, qualification, years exp, sample lesson video</li>
+            <li>Refund/satisfaction guarantee badge ("Not happy? Full refund")</li>
+            <li>WhatsApp chat button visible at all times (Indian users trust WhatsApp)</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="sub-h">Pricing Psychology Strategy</div>
+      <div class="pricing-row">
+        <div class="price-chip">
+          <div class="price">₹299</div>
+          <div class="price-label">Trial / First Session</div>
+        </div>
+        <div class="price-chip">
+          <div class="price">₹449–599</div>
+          <div class="price-label">Per doubt-solving session (1hr)</div>
+        </div>
+        <div class="price-chip">
+          <div class="price">₹1,499</div>
+          <div class="price-label">4-session pack/month (anchor)</div>
+        </div>
+        <div class="price-chip">
+          <div class="price">₹3,999</div>
+          <div class="price-label">Monthly unlimited plan (conversion target)</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Pricing Psychology Tactics</div>
+        <ul class="styled">
+          <li><strong>Decoy pricing:</strong> Show 3 plans where the middle plan is your real target — the cheapest
+            feels too basic, the expensive one anchors perception of value</li>
+          <li><strong>Compare to offline:</strong> "Offline tuition in Delhi costs ₹3,000–8,000/month. We charge
+            ₹1,499." — framing creates instant value perception</li>
+          <li><strong>Per-day framing:</strong> "Less than ₹50/day" for monthly plans — makes large sums feel manageable
+          </li>
+          <li><strong>Annual upfront discount:</strong> 20% off for 3-month prepay — improves cashflow, reduces churn
+          </li>
+          <li><strong>Sibling discount:</strong> "₹999 for second child" — North India families often have 2–3 kids in
+            school range</li>
+          <li><strong>Free first, pay later:</strong> Demo class free → "If you love it, pay ₹299 to continue" — Zomato
+            Gold psychology</li>
+        </ul>
+      </div>
+
+      <div class="sub-h">Conversion Funnel by User Journey</div>
+      <div class="card" style="overflow-x:auto;">
+        <div style="font-family:'DM Mono',monospace;font-size:12px;line-height:2.5;white-space:nowrap;">
+          <span style="color:var(--accent2);">AWARENESS</span> → Google search / YouTube / WhatsApp forward<br>
+          <span style="color:#7c3aed;">↓</span><br>
+          <span style="color:#7c3aed);">LANDING</span> → Blog post / Landing page / City page<br>
+          <span style="color:var(--accent3);">↓</span><br>
+          <span style="color:var(--accent3);">TRUST</span> → Tutor profiles, testimonials, guarantee badge<br>
+          <span style="color:var(--accent);">↓</span><br>
+          <span style="color:var(--accent);">ACTION</span> → "Book Free Demo" → WhatsApp confirmation → Demo class<br>
+          <span style="color:#d97706;">↓</span><br>
+          <span style="color:#d97706;">CONVERT</span> → Post-demo call → ₹299 trial → ₹1,499/month plan<br>
+          <span style="color:var(--accent3);">↓</span><br>
+          <span style="color:var(--accent3);">RETAIN</span> → Weekly progress WhatsApp updates → Referral discount offer
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════
+     SECTION 8: BRANDING
+════════════════════════════════════════════ -->
+    <div class="section" id="s8">
+      <div class="section-header">
+        <span class="section-num">08</span>
+        <h2 class="section-title">Branding Direction</h2>
+      </div>
+
+      <div class="sub-h">Brand Name Ideas</div>
+      <div class="two-col">
+        <div class="brand-card">
+          <div class="brand-name">TutorDesk</div>
+          <div class="brand-tagline">"Learning, face to face."</div>
+          <div class="brand-why">Clean, professional, memorable. Available .com/.in. Works for both school and coding.
+            Neutral — can expand to any subject. Easy to say in Hindi too.</div>
+        </div>
+        <div class="brand-card">
+          <div class="brand-name">ClearKaro</div>
+          <div class="brand-tagline">"Doubts clear. Concepts clear."</div>
+          <div class="brand-why">Hinglish — connects directly to Indian audience. "Clear karo" is a phrase students
+            already use. Playful, memorable, differentiated. Works brilliantly for doubt-solving positioning.</div>
+        </div>
+        <div class="brand-card">
+          <div class="brand-name">GraspIt</div>
+          <div class="brand-tagline">"Get it. Really get it."</div>
+          <div class="brand-why">Modern, punchy English. Universal appeal. Domain likely available. Suggests conceptual
+            depth over rote learning — premium positioning angle.</div>
+        </div>
+        <div class="brand-card">
+          <div class="brand-name">MentorLane</div>
+          <div class="brand-tagline">"Your personal path to expertise."</div>
+          <div class="brand-why">Slightly premium feel — works for both school and coding. "Lane" suggests a dedicated
+            personal path. Scalable brand — doesn't tie you to one subject or age group.</div>
+        </div>
+        <div class="brand-card">
+          <div class="brand-name">PadhaiPro</div>
+          <div class="brand-tagline">"Padhai jo samajh aaye."</div>
+          <div class="brand-why">Full Hinglish positioning — extremely relatable in North India. Parents and students
+            will immediately connect. Strong SEO value for Hindi-language searches.</div>
+        </div>
+        <div class="brand-card">
+          <div class="brand-name">Sikho.ai / SikhoNow</div>
+          <div class="brand-tagline">"Seekho, samjho, aage badho."</div>
+          <div class="brand-why">"Sikho" means "learn" in Hindi — perfect for North India. The ".ai" signals
+            tech-forward. Strong Hinglish brand equity. Good social media handle availability.</div>
+        </div>
+        <div class="brand-card">
+          <div class="brand-name">OneOnTutor</div>
+          <div class="brand-tagline">"Just you and your tutor."</div>
+          <div class="brand-why">Describes the product directly. Strong SEO value — "one on one tutor India" is in the
+            brand name itself. Slightly longer but very clear positioning.</div>
+        </div>
+        <div class="brand-card">
+          <div class="brand-name">Conceptly</div>
+          <div class="brand-tagline">"Master the concept, ace the test."</div>
+          <div class="brand-why">Modern SaaS-style name. Appeals to aspirational students. Works well for coding +
+            academics alike. Suggests depth over surface-level exam prep.</div>
+        </div>
+      </div>
+
+      <div class="sub-h">Recommended Brand + Positioning</div>
+      <div class="insight green">
+        <strong>Top pick: ClearKaro</strong> for North India focus with Hinglish audience, or <strong>TutorDesk</strong>
+        for a scalable, pan-India professional brand. If you want SEO baked into the brand, <strong>OneOnTutor</strong>
+        captures your primary keyword natively.
+      </div>
+
+      <div class="sub-h">Positioning Statement</div>
+      <div class="card" style="background:var(--ink);color:#fff;padding:28px 32px;">
+        <div
+          style="font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.12em;color:rgba(255,255,255,0.4);margin-bottom:12px;">
+          POSITIONING STATEMENT</div>
+        <div style="font-family:'Syne',sans-serif;font-size:18px;line-height:1.6;color:#fff;">
+          For <strong style="color:#fcd34d">Indian students in Class 5–10 and coding beginners</strong> who are tired of
+          recorded videos, crowded classrooms, and generic apps — <strong style="color:var(--accent);">[Brand
+            Name]</strong> is the only platform that gives you a <strong style="color:#86efac">dedicated 1-on-1
+            tutor</strong> for school subjects, coding, and interview prep — affordable enough for any family, personal
+          enough to actually work.
+        </div>
+        <div style="margin-top:20px;padding-top:16px;border-top:1px solid rgba(255,255,255,0.1);">
+          <div
+            style="font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.12em;color:rgba(255,255,255,0.4);margin-bottom:10px;">
+            TAGLINE OPTIONS</div>
+          <div style="font-size:15px;line-height:2.4;color:rgba(255,255,255,0.8);">
+            ① <em style="color:#fcd34d;">"Your tutor. Your pace. Your results."</em><br>
+            ② <em style="color:#86efac;">"One tutor. Zero confusion."</em><br>
+            ③ <em style="color:#93c5fd;">"India's most personal classroom."</em><br>
+            ④ <em style="color:#f9a8d4;">"Doubts cleared. Marks earned."</em>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- QUICK WIN PRIORITY TABLE -->
+    <div class="section">
+      <div class="section-header">
+        <span class="section-num" style="background:var(--accent2);">★</span>
+        <h2 class="section-title">90-Day Quick Win Priority List</h2>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Priority</th>
+              <th>Action</th>
+              <th>Timeline</th>
+              <th>SEO Impact</th>
+              <th>Conversion Impact</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>P0</strong></td>
+              <td>Launch home page + 5 city pages (Delhi, Lucknow, Kanpur, Noida, Jaipur)</td>
+              <td>Week 1–2</td>
+              <td class="str">High</td>
+              <td class="str">High</td>
+            </tr>
+            <tr>
+              <td><strong>P0</strong></td>
+              <td>Google Business Profile with all North India service areas listed</td>
+              <td>Week 1</td>
+              <td class="str">High</td>
+              <td class="str">Medium</td>
+            </tr>
+            <tr>
+              <td><strong>P0</strong></td>
+              <td>Publish 5 long-tail blog posts (target easy KW from Section 2)</td>
+              <td>Week 1–3</td>
+              <td class="str">High</td>
+              <td class="wk">Medium</td>
+            </tr>
+            <tr>
+              <td><strong>P1</strong></td>
+              <td>Create /doubt-solving/ and /coding/for-students/ gap pages</td>
+              <td>Week 2–3</td>
+              <td class="str">High</td>
+              <td class="str">High</td>
+            </tr>
+            <tr>
+              <td><strong>P1</strong></td>
+              <td>Launch Free Demo Class booking page with WhatsApp integration</td>
+              <td>Week 2</td>
+              <td class="wk">Low</td>
+              <td class="str">Very High</td>
+            </tr>
+            <tr>
+              <td><strong>P1</strong></td>
+              <td>Build and offer "Class 10 Formula Sheet" lead magnet</td>
+              <td>Week 2–3</td>
+              <td class="wk">Low</td>
+              <td class="str">High</td>
+            </tr>
+            <tr>
+              <td><strong>P2</strong></td>
+              <td>Publish 3 Hinglish-optimised blog posts with FAQs</td>
+              <td>Week 3–4</td>
+              <td class="str">Medium</td>
+              <td class="wk">Medium</td>
+            </tr>
+            <tr>
+              <td><strong>P2</strong></td>
+              <td>Launch tutor profile pages with schema markup</td>
+              <td>Week 3–5</td>
+              <td class="str">Medium</td>
+              <td class="str">High</td>
+            </tr>
+            <tr>
+              <td><strong>P2</strong></td>
+              <td>Register on UrbanPro, JustDial, Sulekha with North India cities</td>
+              <td>Week 3–4</td>
+              <td class="str">Medium</td>
+              <td class="wk">Low</td>
+            </tr>
+            <tr>
+              <td><strong>P3</strong></td>
+              <td>Expand to 10 city pages + /locations/[city]/[subject]/ matrix</td>
+              <td>Month 2–3</td>
+              <td class="str">High</td>
+              <td class="str">High</td>
+            </tr>
+            <tr>
+              <td><strong>P3</strong></td>
+              <td>Collect 20+ video testimonials, add to site + YouTube</td>
+              <td>Month 2</td>
+              <td class="wk">Low</td>
+              <td class="str">Very High</td>
+            </tr>
+            <tr>
+              <td><strong>P3</strong></td>
+              <td>Begin blog cadence: 4 posts/month targeting informational keywords</td>
+              <td>Month 2+</td>
+              <td class="str">High (long-term)</td>
+              <td class="wk">Low</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div><!-- /page-wrap -->
+
+  <div class="footer-note">
+    <div class="page-wrap">
+      <strong>Strategy Document</strong> — EdTech Tutoring Platform India Launch · SEO + GEO + Conversion Framework ·
+      All keyword volumes are estimates based on public data; validate with Google Search Console, Ahrefs, or Semrush
+      before final investment. ·
+      Keyword difficulty ratings assume a new domain with DA &lt; 20.
+    </div>
+  </div>
+
+</body>
+
+</html>
