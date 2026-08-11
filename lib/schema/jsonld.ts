@@ -12,6 +12,14 @@ export const generateOrganizationSchema = () => ({
     "height": 512
   },
   "description": "ClearKaro is an online tutoring platform founded by Tarun Singh (B.Tech graduate) offering 1-on-1 personalized coding and academic tuition for school and college students across India. Subjects include Mathematics, Science, Physics, Chemistry, Biology, Python, Java, C++, and MERN Stack.",
+  "telephone": "+91-9451172458",
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "telephone": "+91-9451172458",
+    "contactType": "customer service",
+    "areaServed": "IN",
+    "availableLanguage": ["English", "Hindi"]
+  },
   "foundingLocation": {
     "@type": "Place",
     "name": "Kanpur, Uttar Pradesh, India"
