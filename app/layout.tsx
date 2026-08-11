@@ -90,6 +90,15 @@ export const metadata: Metadata = {
     description: "Personalized 1-on-1 online coding and tuition for school and college students across India. Free demo class available.",
     images: ["/og-image.jpg"],
   },
+  icons: {
+    icon: [
+      { url: "/icon.png", type: "image/png", sizes: "512x512" },
+      { url: "/favicon.ico", sizes: "32x32" },
+      { url: "/icon.svg", type: "image/svg+xml" },
+    ],
+    shortcut: "/icon.png",
+    apple: "/apple-icon.png",
+  },
 };
 
 export default function RootLayout({
