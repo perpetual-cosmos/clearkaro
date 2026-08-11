@@ -1,28 +1,36 @@
 import { Metadata } from "next";
 import { generatePageMetadata } from "@/lib/utils/metadata";
 import SchemaMarkup from "@/components/shared/SchemaMarkup";
-import { generateCourseSchema } from "@/lib/schema/jsonld";
+import { generateCourseSchema, generateBreadcrumbSchema } from "@/lib/schema/jsonld";
 import BookDemoModal from "@/components/shared/BookDemoModal";
 import OnlineFormatStrip from "@/components/shared/OnlineFormatStrip";
 import { Dna, Target, Check } from "lucide-react";
 
 export const metadata: Metadata = generatePageMetadata({
-  title: "Online Biology Tuition Class 9–10 | Understanding Life",
-  description: "Biology is memory + logic. We make the logic so strong that the memory follows naturally. Personal 1-on-1 sessions.",
+  title: "Online Biology Tuition for Class 9–10 | 1-on-1 Expert Tutors",
+  description: "Personalized 1-on-1 online biology tuition for Class 9 and 10 students. Life processes, cells, reproduction — understood, not memorized. CBSE & UP Board. Free demo.",
   path: "/tuition/biology",
 });
 
 export default function BiologyTuitionPage() {
   const courseSchema = generateCourseSchema({
     name: "1-on-1 Online Biology Tuition",
-    description: "Cells, genetics, life processes — understand the systems that keep you alive.",
+    description: "Cells, genetics, life processes  understand the systems that keep you alive.",
     provider: "ClearKaro",
   });
+
+  const breadcrumbSchema = generateBreadcrumbSchema([
+    { name: "Home", url: "https://clearkaro.in" },
+    { name: "Tuition", url: "https://clearkaro.in/tuition" },
+    { name: "Biology", url: "https://clearkaro.in/tuition/biology" },
+  ]);
 
   return (
     <>
       <SchemaMarkup schema={courseSchema} />
-      
+      <SchemaMarkup schema={breadcrumbSchema} />
+
+
       <main className="min-h-screen pt-24 pb-16">
         {/* HERO */}
         <section className="container mx-auto px-4 md:px-6 pt-12 lg:pt-20 pb-16 text-center max-w-4xl">
@@ -30,7 +38,7 @@ export default function BiologyTuitionPage() {
             Biology is Memory + Logic. <span className="text-gold">We Make the Logic Stronger.</span>
           </h1>
           <p className="text-xl md:text-2xl text-muted-text mb-12 font-medium">
-            Most students try to 'ratta' biology. We teach you how systems work — when you understand the mechanism, the names and diagrams follow naturally.
+            Most students try to 'ratta' biology. We teach you how systems work  when you understand the mechanism, the names and diagrams follow naturally.
           </p>
           <div className="flex justify-center">
             <BookDemoModal>

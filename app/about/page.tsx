@@ -2,18 +2,24 @@ import { Metadata } from "next";
 import Image from "next/image";
 import { generatePageMetadata } from "@/lib/utils/metadata";
 import SchemaMarkup from "@/components/shared/SchemaMarkup";
-import { generateOrganizationSchema } from "@/lib/schema/jsonld";
+import { generateOrganizationSchema, generateFounderPersonSchema, generateBreadcrumbSchema } from "@/lib/schema/jsonld";
 import TutorCard from "@/components/shared/TutorCard";
 import BookDemoModal from "@/components/shared/BookDemoModal";
 import { ShieldCheck, MonitorPlay, Clock, FileVideo, MessageSquare, RefreshCw } from "lucide-react";
+import { WHATSAPP_LINK } from "@/lib/constants/contact";
 
 export const metadata: Metadata = generatePageMetadata({
-  title: "About Us | The Story Behind India's Most Personal Tuition",
-  description: "We're not a corporation. We're educators who believe every student deserves personal attention. Here's our story and our philosophy.",
+  title: "About ClearKaro & Founder Tarun Singh | Online Tutoring India",
+  description: "ClearKaro was founded by Tarun Singh, a B.Tech graduate from Kanpur. Learn about our mission to provide 1-on-1 personalized online tutoring for every student in India — coding, maths, science & more.",
   path: "/about",
 });
 
 export default function AboutPage() {
+  const breadcrumbSchema = generateBreadcrumbSchema([
+    { name: "Home", url: "https://clearkaro.in" },
+    { name: "About", url: "https://clearkaro.in/about" },
+  ]);
+
   const tutors = [
     {
       name: "Rahul Singh",
@@ -44,18 +50,21 @@ export default function AboutPage() {
   return (
     <>
       <SchemaMarkup schema={generateOrganizationSchema()} />
+      <SchemaMarkup schema={generateFounderPersonSchema()} />
+      <SchemaMarkup schema={breadcrumbSchema} />
       <main className="min-h-screen pt-24 pb-16">
         {/* OPENING STATEMENT */}
         <section className="container mx-auto px-4 md:px-6 pt-12 lg:pt-20 pb-16 text-center">
           <blockquote className="max-w-4xl mx-auto mb-10">
             <p className="text-3xl md:text-5xl font-display font-bold text-primary leading-tight">
-              "Every student who 'failed' maths was let down by a system — <span className="text-gold">not by their brain.</span>"
+              "Every student who 'failed' maths was let down by a system  <span className="text-gold">not by their brain.</span>"
             </p>
           </blockquote>
           <h1 className="text-xl md:text-2xl font-bold text-muted-text uppercase tracking-widest font-mono">
-            We Built What We Wish Had Existed.
+            ClearKaro: Built by Tarun Singh. Built for Every Student.
           </h1>
         </section>
+
 
         {/* ORIGIN STORY */}
         <section className="py-20 bg-ink-card border-y border-brand-border">
@@ -65,13 +74,13 @@ export default function AboutPage() {
                 <h2 className="text-3xl md:text-4xl font-display font-bold text-primary mb-8">Why This Exists</h2>
                 <div className="space-y-6 text-lg text-muted-text leading-relaxed">
                   <p>
-                    "I grew up in Kanpur. I watched smart kids lose confidence in subjects they could have mastered — not because they weren't capable, but because no one ever sat with them and said 'let me show you exactly where you got confused.'"
+                    "I grew up in Kanpur. I watched smart kids lose confidence in subjects they could have mastered  not because they weren't capable, but because no one ever sat with them and said 'let me show you exactly where you got confused.'"
                   </p>
                   <p>
                     "Batch coaching doesn't do that. School can't do that. But one good tutor, focused entirely on one student, absolutely can."
                   </p>
                   <p className="text-primary font-medium">
-                    "That's what we built. Not a platform. A promise. The promise that every student who comes here will get the kind of attention that changes how they feel about learning — permanently."
+                    "That's what we built. Not a platform. A promise. The promise that every student who comes here will get the kind of attention that changes how they feel about learning  permanently."
                   </p>
                 </div>
               </div>
@@ -101,7 +110,7 @@ export default function AboutPage() {
             We're Not Vedantu. We're Not Byju's.
           </h2>
           <p className="text-center text-lg text-muted-text mb-16">
-            And we say that with respect — they're good at scale. <span className="text-gold font-medium">We're good at personal.</span>
+            And we say that with respect  they're good at scale. <span className="text-gold font-medium">We're good at personal.</span>
           </p>
 
           <div className="grid md:grid-cols-3 gap-8">
@@ -115,14 +124,14 @@ export default function AboutPage() {
             <div className="bg-[#111111] p-8 border border-brand-border rounded-2xl hover:border-gold/30 transition-colors shadow-xl">
               <h3 className="text-xl font-bold text-primary mb-4">Our tutors are chosen, not collected</h3>
               <p className="text-muted-text leading-relaxed">
-                We don't onboard 500 tutors and hope for the best. Every tutor on this platform has been vetted — qualification, communication, teaching style.
+                We don't onboard 500 tutors and hope for the best. Every tutor on this platform has been vetted  qualification, communication, teaching style.
               </p>
             </div>
 
             <div className="bg-[#111111] p-8 border border-brand-border rounded-2xl hover:border-gold/30 transition-colors shadow-xl">
               <h3 className="text-xl font-bold text-primary mb-4">We measure success differently</h3>
               <p className="text-muted-text leading-relaxed">
-                Not just marks. Confidence. The moment a student stops avoiding a subject and starts engaging with it — that's the real result we're after.
+                Not just marks. Confidence. The moment a student stops avoiding a subject and starts engaging with it  that's the real result we're after.
               </p>
             </div>
           </div>
@@ -133,7 +142,7 @@ export default function AboutPage() {
           <div className="bg-ink border-2 border-gold rounded-3xl p-10 md:p-16 text-center max-w-5xl mx-auto shadow-[0_0_40px_rgba(212,175,55,0.1)] relative overflow-hidden">
             <div className="absolute top-0 left-0 w-full h-2 bg-gold" />
             <h3 className="text-2xl md:text-4xl font-display font-bold text-primary leading-tight">
-              "Our mission is simple: Make 1-on-1 quality education accessible to every Indian student — regardless of city, income, or board. <span className="text-gold">Not someday. Right now.</span>"
+              "Our mission is simple: Make 1-on-1 quality education accessible to every Indian student  regardless of city, income, or board. <span className="text-gold">Not someday. Right now.</span>"
             </h3>
           </div>
         </section>
@@ -153,7 +162,7 @@ export default function AboutPage() {
                 <div>
                   <h4 className="text-xl font-bold text-primary mb-3">Concepts before Content</h4>
                   <p className="text-muted-text leading-relaxed">
-                    We never start a topic with a definition. We start with a question — one the student can already intuitively answer. Then we formalise it.
+                    We never start a topic with a definition. We start with a question  one the student can already intuitively answer. Then we formalise it.
                   </p>
                 </div>
               </div>
@@ -165,7 +174,7 @@ export default function AboutPage() {
                 <div>
                   <h4 className="text-xl font-bold text-primary mb-3">Confusion is data, not failure</h4>
                   <p className="text-muted-text leading-relaxed">
-                    When a student gets something wrong, that's not a problem. That's information. We use it to find exactly where the understanding broke down — and fix it there.
+                    When a student gets something wrong, that's not a problem. That's information. We use it to find exactly where the understanding broke down  and fix it there.
                   </p>
                 </div>
               </div>
@@ -189,7 +198,7 @@ export default function AboutPage() {
                 <div>
                   <h4 className="text-xl font-bold text-primary mb-3">Progress must be visible</h4>
                   <p className="text-muted-text leading-relaxed">
-                    Students need to feel themselves getting better. We design sessions so they end on a win — a problem solved, a concept that clicked.
+                    Students need to feel themselves getting better. We design sessions so they end on a win  a problem solved, a concept that clicked.
                   </p>
                 </div>
               </div>
@@ -291,7 +300,7 @@ export default function AboutPage() {
                   Book Free Demo Class
                 </button>
               </BookDemoModal>
-              <a href="https://wa.me/919000000000" className="border border-gold text-gold hover:bg-gold/10 font-bold h-14 px-10 rounded-lg flex items-center justify-center transition-colors text-lg">
+              <a href={WHATSAPP_LINK} target="_blank" rel="noopener noreferrer" className="border border-gold text-gold hover:bg-gold/10 font-bold h-14 px-10 rounded-lg flex items-center justify-center transition-colors text-lg">
                 WhatsApp Us Directly
               </a>
             </div>

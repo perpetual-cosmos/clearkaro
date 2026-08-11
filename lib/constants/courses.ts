@@ -60,8 +60,8 @@ export const courses: Course[] = [
     slug: "python",
     name: "Python Programming",
     category: "coding",
-    description: "Learn the world's most popular programming language from scratch. Perfect for students and beginners.",
-    targetAudience: "Class 6+ Students & Beginners",
+    description: "Learn the world's most popular programming language from scratch. Perfect for school and college students.",
+    targetAudience: "School (Class 5–12) & College Students",
     features: ["Project-based learning", "1-on-1 mentorship", "Logic building", "Certificate of completion"],
     curriculum: [
       { title: "Basics", topics: ["Variables", "Data Types", "Operators"] },
@@ -77,7 +77,7 @@ export const courses: Course[] = [
     name: "MERN Stack Development",
     category: "coding",
     description: "Become a Full Stack Web Developer. Learn MongoDB, Express.js, React, and Node.js.",
-    targetAudience: "Students & Job Seekers",
+    targetAudience: "School (Class 9-12) & College Students",
     features: ["Industry-standard tech", "Real-world projects", "Portfolio building", "Interview prep"],
     curriculum: [
       { title: "Frontend", topics: ["React Hooks", "State Management", "Tailwind CSS"] },

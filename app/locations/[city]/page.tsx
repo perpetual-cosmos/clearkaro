@@ -1,7 +1,7 @@
 import { getCityData, cities } from "@/lib/constants/cities";
 import { notFound } from "next/navigation";
 import { generatePageMetadata } from "@/lib/utils/metadata";
-import { generateLocalBusinessSchema, generateFAQSchema } from "@/lib/schema/jsonld";
+import { generateLocalBusinessSchema, generateFAQSchema, generateBreadcrumbSchema } from "@/lib/schema/jsonld";
 import SchemaMarkup from "@/components/shared/SchemaMarkup";
 import BookDemoModal from "@/components/shared/BookDemoModal";
 import OnlineFormatStrip from "@/components/shared/OnlineFormatStrip";
@@ -36,6 +36,12 @@ export default async function CityPage(props: { params: Promise<{ city: string }
     notFound();
   }
 
+  const breadcrumbSchema = generateBreadcrumbSchema([
+    { name: "Home", url: "https://clearkaro.in" },
+    { name: "Locations", url: "https://clearkaro.in/locations" },
+    { name: city.name, url: `https://clearkaro.in/locations/${city.slug}` },
+  ]);
+
   const subjects = [
     {
       iconName: "Calculator",
@@ -63,7 +69,9 @@ export default async function CityPage(props: { params: Promise<{ city: string }
   return (
     <>
       <SchemaMarkup schema={generateLocalBusinessSchema(city)} />
+      <SchemaMarkup schema={breadcrumbSchema} />
       {city.faqs && <SchemaMarkup schema={generateFAQSchema(city.faqs)} />}
+
 
       <main className="min-h-screen pt-24 pb-16">
         {/* HERO */}

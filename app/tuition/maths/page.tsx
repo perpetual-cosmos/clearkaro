@@ -1,7 +1,7 @@
 import { Metadata } from "next";
 import { generatePageMetadata } from "@/lib/utils/metadata";
 import SchemaMarkup from "@/components/shared/SchemaMarkup";
-import { generateCourseSchema } from "@/lib/schema/jsonld";
+import { generateCourseSchema, generateBreadcrumbSchema } from "@/lib/schema/jsonld";
 import BookDemoModal from "@/components/shared/BookDemoModal";
 import OnlineFormatStrip from "@/components/shared/OnlineFormatStrip";
 import { Check, ArrowRight, BrainCircuit, Target, HelpCircle } from "lucide-react";
@@ -13,19 +13,26 @@ import {
 } from "@/components/ui/accordion";
 
 export const metadata: Metadata = generatePageMetadata({
-  title: "Online Maths Tuition for Class 5–10 | 1-on-1 Live Classes",
-  description: "Maths anxiety is real, but not permanent. We teach the logic behind formulas, making maths intuitive for students from Class 5 to 10.",
+  title: "Online Maths Tuition for Class 5–10 | 1-on-1 Expert Tutors",
+  description: "Personalized 1-on-1 online maths tuition for Class 5 to 10 students (CBSE & UP Board). Algebra, geometry, arithmetic — taught with logic, not memorization. Free demo class available.",
   path: "/tuition/maths",
 });
 
 export default function MathsTuitionPage() {
   const courseSchema = generateCourseSchema({
     name: "1-on-1 Online Mathematics Tuition",
-    description: "Personalized maths classes for school students focusing on conceptual clarity and logical problem solving.",
+    description: "Personalized maths classes for school students (Class 5–10) focusing on conceptual clarity and logical problem solving. CBSE and UP Board curriculum.",
     provider: "ClearKaro",
   });
 
+  const breadcrumbSchema = generateBreadcrumbSchema([
+    { name: "Home", url: "https://clearkaro.in" },
+    { name: "Tuition", url: "https://clearkaro.in/tuition" },
+    { name: "Mathematics", url: "https://clearkaro.in/tuition/maths" },
+  ]);
+
   const curriculum = [
+
     {
       title: "Class 5–6",
       content: "Fractions, Decimals, Basic Geometry, Percentages, Ratio & Proportion."
@@ -47,7 +54,8 @@ export default function MathsTuitionPage() {
   return (
     <>
       <SchemaMarkup schema={courseSchema} />
-      
+      <SchemaMarkup schema={breadcrumbSchema} />
+
       <main className="min-h-screen pt-24 pb-16">
         {/* HERO */}
         <section className="container mx-auto px-4 md:px-6 pt-12 lg:pt-20 pb-16 text-center max-w-4xl">
@@ -74,7 +82,7 @@ export default function MathsTuitionPage() {
             <div className="bg-ink-card border-2 border-gold/20 p-10 md:p-16 rounded-3xl relative">
               <HelpCircle className="absolute -top-8 left-1/2 -translate-x-1/2 w-16 h-16 text-gold bg-[#0d0d0d] p-2" />
               <p className="text-2xl md:text-3xl font-display font-bold text-primary leading-tight italic">
-                "Maths anxiety is real. But it's not permanent. It disappears the moment someone explains the <span className="text-gold underline decoration-gold/30 underline-offset-8">WHY</span> — not just the HOW."
+                "Maths anxiety is real. But it's not permanent. It disappears the moment someone explains the <span className="text-gold underline decoration-gold/30 underline-offset-8">WHY</span>  not just the HOW."
               </p>
             </div>
           </div>
@@ -90,7 +98,7 @@ export default function MathsTuitionPage() {
                 "We don't teach formulas. We teach the LOGIC behind formulas. When students understand WHY, they never forget HOW."
               </p>
             </div>
-            
+
             <div className="space-y-8">
               <div className="flex gap-4">
                 <div className="w-10 h-10 rounded-full bg-gold/10 flex items-center justify-center shrink-0 mt-1">

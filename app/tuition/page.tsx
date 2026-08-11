@@ -1,6 +1,6 @@
 import { Metadata } from "next";
 import { generatePageMetadata } from "@/lib/utils/metadata";
-import { generateOrganizationSchema, generateFAQSchema } from "@/lib/schema/jsonld";
+import { generateOrganizationSchema, generateFAQSchema, generateServiceSchema, generateBreadcrumbSchema } from "@/lib/schema/jsonld";
 import SchemaMarkup from "@/components/shared/SchemaMarkup";
 import BookDemoButton from "@/components/shared/BookDemoButton";
 import BookDemoModal from "@/components/shared/BookDemoModal";
@@ -10,10 +10,11 @@ import FAQAccordion from "@/components/shared/FAQAccordion";
 import { faqs } from "@/lib/constants/faqs";
 import { testimonials } from "@/lib/constants/testimonials";
 import { Check, Play, MapPin } from "lucide-react";
+import { WHATSAPP_LINK } from "@/lib/constants/contact";
 
 export const metadata: Metadata = generatePageMetadata({
-  title: "Online 1-on-1 Tuition for Class 5–10 | Maths, Science & More",
-  description: "Personal online tuition for Class 5 to 10. Maths, Science, Physics, Chemistry, Biology. Live sessions on Zoom/Google Meet. Book a free demo class today.",
+  title: "Online Tuition for Class 5–10 | Maths, Science, Physics | 1-on-1",
+  description: "Personalized 1-on-1 online tuition for students in Class 5 to 10. Expert tutors for Maths, Science, Physics, Chemistry, and Biology. CBSE & UP Board. Book a free demo class today.",
   path: "/tuition",
 });
 
@@ -21,12 +22,24 @@ export default function TuitionHubPage() {
   const schema = generateOrganizationSchema();
   const faqSchema = generateFAQSchema(faqs);
 
+  const serviceSchema = generateServiceSchema({
+    name: "1-on-1 Online Tuition for School Students",
+    description: "Personalized online tuition for students in Class 5–10. Subjects include Mathematics, Science, Physics, Chemistry, and Biology. Live 1-on-1 sessions via Zoom/Google Meet.",
+    url: "https://clearkaro.in/tuition",
+    audience: "School Students Class 5 to 10",
+  });
+  const breadcrumbSchema = generateBreadcrumbSchema([
+    { name: "Home", url: "https://clearkaro.in" },
+    { name: "Tuition", url: "https://clearkaro.in/tuition" },
+  ]);
+
+
   const subjects = [
     {
       iconName: "Calculator",
       subject: "Mathematics",
       classes: "Class 5–10",
-      tagline: "From fractions to quadratics — we make numbers logical, not scary.",
+      tagline: "From fractions to quadratics  we make numbers logical, not scary.",
       href: "/tuition/maths"
     },
     {
@@ -66,7 +79,7 @@ export default function TuitionHubPage() {
     },
     {
       question: "What platform do you use for classes?",
-      answer: "Zoom or Google Meet — whichever the family prefers. Both are free for the student to use."
+      answer: "Zoom or Google Meet  whichever the family prefers. Both are free for the student to use."
     },
     {
       question: "Can my child ask doubts outside of class hours?",
@@ -74,7 +87,7 @@ export default function TuitionHubPage() {
     },
     {
       question: "How do I know if my child is improving?",
-      answer: "You'll get a WhatsApp progress update after every session. No surprises — full transparency."
+      answer: "You'll get a WhatsApp progress update after every session. No surprises  full transparency."
     },
     {
       question: "What if my child doesn't like the tutor?",
@@ -91,6 +104,8 @@ export default function TuitionHubPage() {
   return (
     <>
       <SchemaMarkup schema={schema} />
+      <SchemaMarkup schema={serviceSchema} />
+      <SchemaMarkup schema={breadcrumbSchema} />
       <SchemaMarkup schema={specificFaqSchema} />
 
       <main className="min-h-screen pt-24 pb-16">
@@ -100,7 +115,7 @@ export default function TuitionHubPage() {
             School Should Make Sense. <span className="text-gold">Now It Will.</span>
           </h1>
           <p className="text-xl md:text-2xl text-muted-text mb-8 animate-in slide-in-from-bottom-8 duration-700 delay-150 fade-in font-medium">
-            1-on-1 live tuition for Class 5 to 10 — where your child's confusion becomes clarity, one session at a time.
+            1-on-1 live tuition for Class 5 to 10  where your child's confusion becomes clarity, one session at a time.
           </p>
           <div className="bg-ink-card border border-brand-border rounded-2xl p-6 md:p-8 mb-10 max-w-2xl mx-auto text-left animate-in slide-in-from-bottom-8 duration-700 delay-200 fade-in">
             <p className="text-lg leading-relaxed text-primary/90">
@@ -109,7 +124,7 @@ export default function TuitionHubPage() {
               That changes here."
             </p>
           </div>
-          
+
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-8 animate-in slide-in-from-bottom-8 duration-700 delay-300 fade-in">
             <BookDemoModal>
               <button className="bg-gold hover:bg-gold-light text-ink font-bold h-14 px-8 rounded-lg w-full sm:w-auto transition-colors text-lg">
@@ -120,7 +135,7 @@ export default function TuitionHubPage() {
               View Pricing →
             </a>
           </div>
-          
+
           <p className="text-sm text-muted-text font-medium animate-in fade-in duration-1000 delay-500 flex flex-wrap justify-center items-center gap-x-3 gap-y-2">
             <span className="flex items-center gap-1.5"><Check className="w-4 h-4 text-gold" /> Live on Zoom / Google Meet</span>
             <span className="hidden sm:inline">·</span>
@@ -139,7 +154,7 @@ export default function TuitionHubPage() {
             <h2 className="text-3xl md:text-5xl font-display font-bold text-center text-primary mb-16">
               Why Good Students Get Left Behind
             </h2>
-            
+
             <div className="grid md:grid-cols-3 gap-6 mb-16 max-w-6xl mx-auto">
               {/* Card 1 */}
               <div className="bg-[#111111] p-8 border-l-4 border-l-gold rounded-r-2xl shadow-xl">
@@ -148,7 +163,7 @@ export default function TuitionHubPage() {
                   Your child understands 60% in class. The teacher moves on. That 40% gap quietly becomes 80% by exam time.
                 </p>
               </div>
-              
+
               {/* Card 2 */}
               <div className="bg-[#111111] p-8 border-l-4 border-l-gold rounded-r-2xl shadow-xl">
                 <h3 className="text-xl font-bold text-primary mb-4">"Doubt bolta hai toh judge hote hain"</h3>
@@ -156,7 +171,7 @@ export default function TuitionHubPage() {
                   In a class of 40, asking a 'basic' question feels embarrassing. So students stay quiet. And stay confused.
                 </p>
               </div>
-              
+
               {/* Card 3 */}
               <div className="bg-[#111111] p-8 border-l-4 border-l-gold rounded-r-2xl shadow-xl">
                 <h3 className="text-xl font-bold text-primary mb-4">Tuition centres are just more school</h3>
@@ -165,7 +180,7 @@ export default function TuitionHubPage() {
                 </p>
               </div>
             </div>
-            
+
             <p className="text-center text-2xl md:text-3xl font-bold text-gold max-w-3xl mx-auto leading-tight">
               1-on-1 tutoring fixes all three. Every session. Every time.
             </p>
@@ -177,11 +192,11 @@ export default function TuitionHubPage() {
           <h2 className="text-3xl md:text-5xl font-display font-bold text-center text-primary mb-20">
             This Is Not Your Average Tuition
           </h2>
-          
+
           <div className="relative">
             {/* Connecting Line (Desktop) */}
             <div className="hidden md:block absolute top-12 left-0 w-full h-0.5 bg-brand-border z-0" />
-            
+
             <div className="grid md:grid-cols-4 gap-8 md:gap-4 relative z-10">
               {/* Step 1 */}
               <div className="flex flex-col items-center text-center">
@@ -193,7 +208,7 @@ export default function TuitionHubPage() {
                   First session is diagnostic. We don't jump into syllabus. We find exactly where understanding broke down.
                 </p>
               </div>
-              
+
               {/* Step 2 */}
               <div className="flex flex-col items-center text-center mt-0 md:mt-12">
                 <div className="w-24 h-24 rounded-2xl bg-ink border-2 border-gold flex items-center justify-center text-3xl font-display font-bold text-gold mb-6 shadow-[0_0_20px_rgba(212,175,55,0.15)]">
@@ -201,10 +216,10 @@ export default function TuitionHubPage() {
                 </div>
                 <h3 className="text-lg font-bold text-primary mb-3">We explain it the way THEY understand</h3>
                 <p className="text-sm text-muted-text leading-relaxed px-2">
-                  Every student has a style. Visual, logical, story-based. Your tutor adapts — not the student.
+                  Every student has a style. Visual, logical, story-based. Your tutor adapts  not the student.
                 </p>
               </div>
-              
+
               {/* Step 3 */}
               <div className="flex flex-col items-center text-center mt-0 md:mt-24">
                 <div className="w-24 h-24 rounded-2xl bg-ink border-2 border-gold flex items-center justify-center text-3xl font-display font-bold text-gold mb-6 shadow-[0_0_20px_rgba(212,175,55,0.15)]">
@@ -215,7 +230,7 @@ export default function TuitionHubPage() {
                   Not 10 problems of the same type. Targeted practice on the exact weakness. Efficient, not exhausting.
                 </p>
               </div>
-              
+
               {/* Step 4 */}
               <div className="flex flex-col items-center text-center mt-0 md:mt-12">
                 <div className="w-24 h-24 rounded-2xl bg-ink border-2 border-gold flex items-center justify-center text-3xl font-display font-bold text-gold mb-6 shadow-[0_0_20px_rgba(212,175,55,0.15)]">
@@ -249,13 +264,13 @@ export default function TuitionHubPage() {
           <h2 className="text-3xl md:text-5xl font-display font-bold text-center text-primary mb-20">
             100% Online. Zero Compromise.
           </h2>
-          
+
           <div className="grid md:grid-cols-2 gap-12 lg:gap-20 items-center">
             <div>
               <p className="text-lg text-primary/90 mb-8 leading-relaxed">
-                Every class is live, 1-on-1, on Zoom or Google Meet. Your child shares their screen, works problems live, and gets corrected in real time — not after the test.
+                Every class is live, 1-on-1, on Zoom or Google Meet. Your child shares their screen, works problems live, and gets corrected in real time  not after the test.
               </p>
-              
+
               <ul className="space-y-4">
                 {[
                   "Live video session (Zoom / Google Meet)",
@@ -263,7 +278,7 @@ export default function TuitionHubPage() {
                   "Session recording shared after class",
                   "WhatsApp doubt support between sessions",
                   "Monthly progress report to parents",
-                  "Flexible scheduling — morning, evening, weekend"
+                  "Flexible scheduling  morning, evening, weekend"
                 ].map((feature, i) => (
                   <li key={i} className="flex items-start gap-3">
                     <Check className="w-6 h-6 text-gold shrink-0 mt-0.5" />
@@ -272,13 +287,13 @@ export default function TuitionHubPage() {
                 ))}
               </ul>
             </div>
-            
+
             {/* Visual Mockup Card */}
             <div className="bg-[#111111] border-2 border-brand-border rounded-2xl p-6 shadow-2xl relative overflow-hidden">
               <div className="absolute top-4 right-4 bg-red-500/20 text-red-500 border border-red-500/30 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider flex items-center gap-1.5 animate-pulse">
                 <Play className="w-3 h-3 fill-current" /> LIVE
               </div>
-              
+
               <div className="aspect-video bg-[#0a0a0a] rounded-xl border border-white/5 mb-6 relative overflow-hidden flex items-center justify-center group">
                 <div className="absolute inset-0 bg-[linear-gradient(45deg,transparent_25%,rgba(212,175,55,0.05)_50%,transparent_75%)] bg-[length:250%_250%] animate-gradient pointer-events-none" />
                 {/* Fake Video Grid */}
@@ -295,11 +310,11 @@ export default function TuitionHubPage() {
                   </div>
                 </div>
               </div>
-              
+
               <div className="space-y-4">
                 <div className="flex justify-between items-center pb-4 border-b border-white/10">
                   <div>
-                    <h4 className="text-white font-bold text-lg">Mathematics — Class 9</h4>
+                    <h4 className="text-white font-bold text-lg">Mathematics  Class 9</h4>
                     <p className="text-muted-text text-sm">Quadratic Equations Practice</p>
                   </div>
                   <div className="text-gold font-mono font-bold bg-gold/10 px-3 py-1.5 rounded-lg border border-gold/20">
@@ -317,7 +332,7 @@ export default function TuitionHubPage() {
             <h2 className="text-3xl md:text-5xl font-display font-bold text-center text-primary mb-16">
               What Happens After a Few Weeks
             </h2>
-            
+
             <div className="grid md:grid-cols-3 gap-6">
               <div className="bg-[#111111] p-8 border border-brand-border rounded-2xl relative overflow-hidden group hover:border-gold/30 transition-colors">
                 <h4 className="text-xl font-bold text-primary mb-2">Priya, Class 10</h4>
@@ -329,7 +344,7 @@ export default function TuitionHubPage() {
                   </div>
                   <div className="relative pl-4 border-l-2 border-gold">
                     <span className="text-xs uppercase tracking-wider text-gold font-bold">After</span>
-                    <p className="text-primary font-bold text-lg">78 marks in boards — in 6 weeks of sessions</p>
+                    <p className="text-primary font-bold text-lg">78 marks in boards  in 6 weeks of sessions</p>
                   </div>
                 </div>
               </div>
@@ -344,7 +359,7 @@ export default function TuitionHubPage() {
                   </div>
                   <div className="relative pl-4 border-l-2 border-gold">
                     <span className="text-xs uppercase tracking-wider text-gold font-bold">After</span>
-                    <p className="text-primary font-bold text-lg">83% in final exam — concepts finally clear</p>
+                    <p className="text-primary font-bold text-lg">83% in final exam  concepts finally clear</p>
                   </div>
                 </div>
               </div>
@@ -371,18 +386,18 @@ export default function TuitionHubPage() {
         <section className="container mx-auto px-4 md:px-6 pb-20">
           <div className="bg-ink border-2 border-gold rounded-3xl p-8 md:p-16 text-center max-w-5xl mx-auto shadow-[0_0_40px_rgba(212,175,55,0.15)] relative overflow-hidden">
             <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(212,175,55,0.15)_0%,transparent_70%)] pointer-events-none" />
-            
+
             <h2 className="text-3xl md:text-5xl font-display font-bold text-primary mb-6 relative z-10">
               Still reading? Your child could be in their first free class by tomorrow.
             </h2>
-            
+
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mt-10 relative z-10">
               <BookDemoModal>
                 <button className="bg-gold hover:bg-gold-light text-ink font-bold h-14 px-8 rounded-lg w-full sm:w-auto transition-colors text-lg">
-                  Book Free Demo — It's Free
+                  Book Free Demo  It's Free
                 </button>
               </BookDemoModal>
-              <a href="https://wa.me/919000000000" target="_blank" rel="noopener noreferrer" className="border border-brand-border bg-ink-card hover:bg-[#25D366]/10 hover:text-[#25D366] hover:border-[#25D366]/50 text-primary font-bold h-14 px-8 rounded-lg w-full sm:w-auto flex items-center justify-center transition-colors text-lg">
+              <a href={WHATSAPP_LINK} target="_blank" rel="noopener noreferrer" className="border border-brand-border bg-ink-card hover:bg-[#25D366]/10 hover:text-[#25D366] hover:border-[#25D366]/50 text-primary font-bold h-14 px-8 rounded-lg w-full sm:w-auto flex items-center justify-center transition-colors text-lg">
                 Chat on WhatsApp
               </a>
             </div>

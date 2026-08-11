@@ -1,14 +1,14 @@
 import { Metadata } from "next";
 import { generatePageMetadata } from "@/lib/utils/metadata";
 import SchemaMarkup from "@/components/shared/SchemaMarkup";
-import { generateCourseSchema } from "@/lib/schema/jsonld";
+import { generateCourseSchema, generateBreadcrumbSchema } from "@/lib/schema/jsonld";
 import BookDemoModal from "@/components/shared/BookDemoModal";
 import OnlineFormatStrip from "@/components/shared/OnlineFormatStrip";
 import { Terminal, Target, Check } from "lucide-react";
 
 export const metadata: Metadata = generatePageMetadata({
-  title: "C++ Programming Online | 1-on-1 Classes for Logic & DSA",
-  description: "Master C++ and Data Structures. Personal 1-on-1 coaching for school students and college prep. Build a solid foundation in computer science.",
+  title: "1-on-1 Online C++ Classes | Programming Fundamentals",
+  description: "Master C++ with a personal tutor. Programming fundamentals, problem solving, and interview preparation. For school and college students. Free demo class available.",
   path: "/coding/cpp",
 });
 
@@ -19,9 +19,17 @@ export default function CPPCodingPage() {
     provider: "ClearKaro",
   });
 
+  const breadcrumbSchema = generateBreadcrumbSchema([
+    { name: "Home", url: "https://clearkaro.in" },
+    { name: "Coding", url: "https://clearkaro.in/coding" },
+    { name: "C++", url: "https://clearkaro.in/coding/cpp" },
+  ]);
+
   return (
     <>
       <SchemaMarkup schema={courseSchema} />
+      <SchemaMarkup schema={breadcrumbSchema} />
+
       
       <main className="min-h-screen pt-24 pb-16">
         {/* HERO */}

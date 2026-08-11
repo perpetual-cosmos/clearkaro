@@ -1,21 +1,32 @@
 import { Metadata } from "next";
 import { generatePageMetadata } from "@/lib/utils/metadata";
-import { generateOrganizationSchema } from "@/lib/schema/jsonld";
+import { generateOrganizationSchema, generateServiceSchema, generateBreadcrumbSchema } from "@/lib/schema/jsonld";
 import SchemaMarkup from "@/components/shared/SchemaMarkup";
 import BookDemoModal from "@/components/shared/BookDemoModal";
 import SubjectCard from "@/components/shared/SubjectCard";
 import { Check } from "lucide-react";
 
 export const metadata: Metadata = generatePageMetadata({
-  title: "Learn Coding Online India | C++, Python, Java, MERN | 1-on-1",
-  description: "Anyone can learn to code. Personal 1-on-1 coding classes for school students, college students, and professionals. Python, Java, C++, MERN Stack.",
+  title: "1-on-1 Online Coding Classes India | Python, Java, C++, MERN Stack",
+  description: "Learn coding with a personal online tutor. 1-on-1 classes for school and college students. Python, Java, C++, MERN Stack. Start with a free demo class — taught by expert tutors at ClearKaro.",
   path: "/coding",
 });
 
 export default function CodingHubPage() {
   const schema = generateOrganizationSchema();
+  const serviceSchema = generateServiceSchema({
+    name: "1-on-1 Online Coding Classes",
+    description: "Personalized one-on-one online coding classes for school and college students across India. Learn Python, Java, C++, and MERN Stack with expert tutors.",
+    url: "https://clearkaro.in/coding",
+    audience: "School and College Students",
+  });
+  const breadcrumbSchema = generateBreadcrumbSchema([
+    { name: "Home", url: "https://clearkaro.in" },
+    { name: "Coding", url: "https://clearkaro.in/coding" },
+  ]);
 
   const courses = [
+
     {
       iconName: "TerminalSquare",
       subject: "C++",
@@ -56,6 +67,8 @@ export default function CodingHubPage() {
   return (
     <>
       <SchemaMarkup schema={schema} />
+      <SchemaMarkup schema={serviceSchema} />
+      <SchemaMarkup schema={breadcrumbSchema} />
 
       <main className="min-h-screen pt-24 pb-16">
         {/* HERO SECTION */}
@@ -66,7 +79,7 @@ export default function CodingHubPage() {
           <p className="text-xl md:text-2xl text-muted-text mb-12 animate-in slide-in-from-bottom-8 duration-700 delay-150 fade-in font-medium max-w-3xl mx-auto">
             Anyone can learn to code. The only thing standing between you and your first program is one good teacher who makes you feel like it's possible.
           </p>
-          
+
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 animate-in slide-in-from-bottom-8 duration-700 delay-300 fade-in">
             <BookDemoModal>
               <button className="bg-gold hover:bg-gold-light text-ink font-bold h-14 px-8 rounded-lg w-full sm:w-auto transition-colors text-lg">
@@ -82,7 +95,7 @@ export default function CodingHubPage() {
             <div className="absolute top-0 right-0 w-64 h-64 bg-gold/10 blur-[80px] rounded-full pointer-events-none" />
             <p className="text-xl md:text-3xl font-display font-bold text-primary leading-relaxed relative z-10">
               "We've seen students who 'failed' CS in school become confident developers in 4 months.<br /><br />
-              <span className="text-gold">Not because they suddenly got smarter — because someone finally showed them that code is just logic written down.</span><br /><br />
+              <span className="text-gold">Not because they suddenly got smarter  because someone finally showed them that code is just logic written down.</span><br /><br />
               And logic? You already have that."
             </p>
           </div>
@@ -98,14 +111,14 @@ export default function CodingHubPage() {
                   A computer does EXACTLY what you tell it. That's not scary. That's power.
                 </p>
               </div>
-              
+
               <div className="bg-ink-card p-8 border border-brand-border rounded-2xl hover:border-gold/30 transition-colors">
                 <h3 className="text-xl font-bold text-primary mb-4">Confusion is part of it</h3>
                 <p className="text-muted-text leading-relaxed">
-                  Every developer gets stuck. We teach you how to think through errors — not fear them.
+                  Every developer gets stuck. We teach you how to think through errors  not fear them.
                 </p>
               </div>
-              
+
               <div className="bg-ink-card p-8 border border-brand-border rounded-2xl hover:border-gold/30 transition-colors">
                 <h3 className="text-xl font-bold text-primary mb-4">One concept at a time</h3>
                 <p className="text-muted-text leading-relaxed">

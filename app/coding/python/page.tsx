@@ -1,14 +1,14 @@
 import { Metadata } from "next";
 import { generatePageMetadata } from "@/lib/utils/metadata";
 import SchemaMarkup from "@/components/shared/SchemaMarkup";
-import { generateCourseSchema } from "@/lib/schema/jsonld";
+import { generateCourseSchema, generateBreadcrumbSchema } from "@/lib/schema/jsonld";
 import BookDemoModal from "@/components/shared/BookDemoModal";
 import OnlineFormatStrip from "@/components/shared/OnlineFormatStrip";
 import { Terminal, Target, Check, Code2 } from "lucide-react";
 
 export const metadata: Metadata = generatePageMetadata({
-  title: "Learn Python Coding Online | 1-on-1 Personal Classes",
-  description: "Learn Python from scratch. 1-on-1 personalized classes for beginners, school students, and professionals. Start building real projects today.",
+  title: "1-on-1 Online Python Classes | Beginner to Advanced",
+  description: "Learn Python programming with a personal online tutor. Beginner-friendly classes for school and college students. Projects, logic building, and real skills. Free demo class.",
   path: "/coding/python",
 });
 
@@ -19,10 +19,18 @@ export default function PythonCodingPage() {
     provider: "ClearKaro",
   });
 
+  const breadcrumbSchema = generateBreadcrumbSchema([
+    { name: "Home", url: "https://clearkaro.in" },
+    { name: "Coding", url: "https://clearkaro.in/coding" },
+    { name: "Python", url: "https://clearkaro.in/coding/python" },
+  ]);
+
   return (
     <>
       <SchemaMarkup schema={courseSchema} />
-      
+      <SchemaMarkup schema={breadcrumbSchema} />
+
+
       <main className="min-h-screen pt-24 pb-16">
         {/* HERO */}
         <section className="container mx-auto px-4 md:px-6 pt-12 lg:pt-20 pb-16 text-center max-w-4xl">
@@ -61,11 +69,11 @@ export default function PythonCodingPage() {
                 </li>
               </ul>
             </div>
-            
+
             <div className="bg-[#111] p-10 rounded-3xl border border-gold/20 shadow-2xl">
               <h3 className="text-2xl font-display font-bold text-primary mb-4">Why Python?</h3>
               <p className="text-muted-text leading-relaxed">
-                "Python is currently the most in-demand language in the world. From AI to Data Science to Web Dev — it's everywhere. And it's the perfect first language to learn."
+                "Python is currently the most in-demand language in the world. From AI to Data Science to Web Dev  it's everywhere. And it's the perfect first language to learn."
               </p>
             </div>
           </div>

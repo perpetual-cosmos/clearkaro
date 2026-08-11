@@ -7,20 +7,21 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   // Static pages
   const staticPages = [
-    '',
-    '/book-demo',
-    '/locations',
-    '/tuition',
-    '/coding',
-    '/about',
-    '/pricing',
-    '/resources',
-    '/reviews',
-  ].map((route) => ({
+    { route: '', priority: 1.0 },
+    { route: '/tuition', priority: 0.95 },
+    { route: '/coding', priority: 0.95 },
+    { route: '/interview-prep', priority: 0.9 },
+    { route: '/about', priority: 0.85 },
+    { route: '/pricing', priority: 0.85 },
+    { route: '/book-demo', priority: 0.85 },
+    { route: '/locations', priority: 0.75 },
+    { route: '/resources', priority: 0.7 },
+    { route: '/reviews', priority: 0.7 },
+  ].map(({ route, priority }) => ({
     url: `${baseUrl}${route}`,
     lastModified: new Date(),
     changeFrequency: 'weekly' as const,
-    priority: route === '' ? 1 : 0.8,
+    priority,
   }));
 
   // City pages

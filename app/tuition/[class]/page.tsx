@@ -1,7 +1,7 @@
 import { getCourseData, courses } from "@/lib/constants/courses";
 import { notFound } from "next/navigation";
 import { generatePageMetadata } from "@/lib/utils/metadata";
-import { generateCourseSchema } from "@/lib/schema/jsonld";
+import { generateCourseSchema, generateBreadcrumbSchema } from "@/lib/schema/jsonld";
 import SchemaMarkup from "@/components/shared/SchemaMarkup";
 import BookDemoModal from "@/components/shared/BookDemoModal";
 import SubjectCard from "@/components/shared/SubjectCard";
@@ -37,6 +37,12 @@ export default async function TuitionClassPage(props: { params: Promise<{ class:
     notFound();
   }
 
+  const breadcrumbSchema = generateBreadcrumbSchema([
+    { name: "Home", url: "https://clearkaro.in" },
+    { name: "Tuition", url: "https://clearkaro.in/tuition" },
+    { name: course.name, url: `https://clearkaro.in/tuition/${params.class}` },
+  ]);
+
   const subjects = [
     {
       iconName: "Calculator",
@@ -55,6 +61,8 @@ export default async function TuitionClassPage(props: { params: Promise<{ class:
   return (
     <>
       <SchemaMarkup schema={generateCourseSchema(course)} />
+      <SchemaMarkup schema={breadcrumbSchema} />
+
 
       <main className="min-h-screen pt-24 pb-16">
         {/* HERO */}

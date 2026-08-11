@@ -1,28 +1,36 @@
 import { Metadata } from "next";
 import { generatePageMetadata } from "@/lib/utils/metadata";
 import SchemaMarkup from "@/components/shared/SchemaMarkup";
-import { generateCourseSchema } from "@/lib/schema/jsonld";
+import { generateCourseSchema, generateBreadcrumbSchema } from "@/lib/schema/jsonld";
 import BookDemoModal from "@/components/shared/BookDemoModal";
 import OnlineFormatStrip from "@/components/shared/OnlineFormatStrip";
 import { FlaskConical, Target, Check } from "lucide-react";
 
 export const metadata: Metadata = generatePageMetadata({
-  title: "Online Chemistry Tuition Class 9–10 | Concepts Over Cramming",
-  description: "Chemistry is just storytelling. Every reaction has a plot. Learn Class 9 and 10 Chemistry with 1-on-1 personal live sessions.",
+  title: "Online Chemistry Tuition for Class 9–10 | 1-on-1 Expert Tutors",
+  description: "Personalized 1-on-1 online chemistry tuition for Class 9 and 10 students. Equations, reactions, periodic table — made logical and clear. CBSE & UP Board. Free demo.",
   path: "/tuition/chemistry",
 });
 
 export default function ChemistryTuitionPage() {
   const courseSchema = generateCourseSchema({
     name: "1-on-1 Online Chemistry Tuition",
-    description: "Atoms, bonds, reactions — we show you the logic connecting all of it.",
+    description: "Atoms, bonds, reactions  we show you the logic connecting all of it.",
     provider: "ClearKaro",
   });
+
+  const breadcrumbSchema = generateBreadcrumbSchema([
+    { name: "Home", url: "https://clearkaro.in" },
+    { name: "Tuition", url: "https://clearkaro.in/tuition" },
+    { name: "Chemistry", url: "https://clearkaro.in/tuition/chemistry" },
+  ]);
 
   return (
     <>
       <SchemaMarkup schema={courseSchema} />
-      
+      <SchemaMarkup schema={breadcrumbSchema} />
+
+
       <main className="min-h-screen pt-24 pb-16">
         {/* HERO */}
         <section className="container mx-auto px-4 md:px-6 pt-12 lg:pt-20 pb-16 text-center max-w-4xl">
@@ -30,7 +38,7 @@ export default function ChemistryTuitionPage() {
             Chemistry is Just Storytelling. <span className="text-gold">Every Reaction Has a Plot.</span>
           </h1>
           <p className="text-xl md:text-2xl text-muted-text mb-12 font-medium">
-            Atoms, bonds, reactions — they're not random. There's logic connecting all of it. Once you see the story, you can't unsee it.
+            Atoms, bonds, reactions  they're not random. There's logic connecting all of it. Once you see the story, you can't unsee it.
           </p>
           <div className="flex justify-center">
             <BookDemoModal>
@@ -50,7 +58,7 @@ export default function ChemistryTuitionPage() {
               <FlaskConical className="w-12 h-12 text-gold mb-6" />
               <h2 className="text-3xl font-display font-bold text-primary mb-6">The "Why" Before the "What"</h2>
               <p className="text-lg text-muted-text leading-relaxed italic mb-8">
-                "We teach the 'why does this react?' before the 'what happens'. That shift makes everything memorable — no more rote learning."
+                "We teach the 'why does this react?' before the 'what happens'. That shift makes everything memorable  no more rote learning."
               </p>
               <ul className="space-y-4">
                 <li className="flex items-center gap-3 text-primary">
@@ -61,7 +69,7 @@ export default function ChemistryTuitionPage() {
                 </li>
               </ul>
             </div>
-            
+
             <div className="bg-ink-card p-10 rounded-3xl border border-gold/20 shadow-2xl">
               <h3 className="text-2xl font-display font-bold text-primary mb-4">No More Rote Learning</h3>
               <p className="text-muted-text leading-relaxed">

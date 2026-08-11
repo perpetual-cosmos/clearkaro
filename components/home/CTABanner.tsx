@@ -5,6 +5,7 @@ import { MessageSquare, CheckCircle, Sparkles } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
 import { motion } from "framer-motion";
+import { WHATSAPP_LINK } from "@/lib/constants/contact";
 
 export default function CTABanner() {
   return (
@@ -61,7 +62,9 @@ export default function CTABanner() {
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
                 <BookDemoButton size="lg" className="w-full sm:w-64 h-14" />
                 <Link
-                  href="https://wa.me/919000000000"
+                  href={WHATSAPP_LINK}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="w-full sm:w-64 h-14 border border-gold/60 text-gold rounded-xl flex items-center justify-center gap-3 font-bold hover:bg-gold/10 transition-all text-base shadow-md"
                 >
                   <MessageSquare size={20} /> Talk on WhatsApp

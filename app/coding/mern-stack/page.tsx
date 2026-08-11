@@ -1,14 +1,14 @@
 import { Metadata } from "next";
 import { generatePageMetadata } from "@/lib/utils/metadata";
 import SchemaMarkup from "@/components/shared/SchemaMarkup";
-import { generateCourseSchema } from "@/lib/schema/jsonld";
+import { generateCourseSchema, generateBreadcrumbSchema } from "@/lib/schema/jsonld";
 import BookDemoModal from "@/components/shared/BookDemoModal";
 import OnlineFormatStrip from "@/components/shared/OnlineFormatStrip";
 import { LayoutTemplate, Target, Check } from "lucide-react";
 
 export const metadata: Metadata = generatePageMetadata({
-  title: "MERN Stack Web Development | 1-on-1 Personalized Classes",
-  description: "Master Full Stack Web Development with React, Node, Express, and MongoDB. Personal 1-on-1 classes to build and deploy real websites.",
+  title: "1-on-1 MERN Stack Course Online | Full Stack Web Development",
+  description: "Learn full stack web development with MongoDB, Express, React, and Node.js. 1-on-1 personalized coaching for college students. Portfolio-first approach. Free demo class.",
   path: "/coding/mern-stack",
 });
 
@@ -19,9 +19,17 @@ export default function MERNStackPage() {
     provider: "ClearKaro",
   });
 
+  const breadcrumbSchema = generateBreadcrumbSchema([
+    { name: "Home", url: "https://clearkaro.in" },
+    { name: "Coding", url: "https://clearkaro.in/coding" },
+    { name: "MERN Stack", url: "https://clearkaro.in/coding/mern-stack" },
+  ]);
+
   return (
     <>
       <SchemaMarkup schema={courseSchema} />
+      <SchemaMarkup schema={breadcrumbSchema} />
+
       
       <main className="min-h-screen pt-24 pb-16">
         {/* HERO */}

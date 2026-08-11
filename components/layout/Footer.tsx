@@ -64,8 +64,8 @@ export default function Footer() {
               </span>
             </Link>
             <p className="text-muted-text max-w-sm mb-8 leading-relaxed">
-              India&apos;s Most Personal Online Classroom. 1-on-1 tuition for Class 5–10,
-              Coding, and Interview Prep. Ask anything. Learn at your pace.
+              India&apos;s Most Personal Online Classroom. 1-on-1 coding & tuition for
+              School (Class 5–12) and College Students. Ask anything. Learn at your pace.
             </p>
             <div className="flex gap-4">
               {[InstagramLogo, FacebookLogo, Globe].map((Icon, i) => (

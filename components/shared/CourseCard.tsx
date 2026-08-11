@@ -54,7 +54,7 @@ export default function CourseCard({ name, slug, classes, iconName, category }: 
           ) : (
             <p className="text-muted-text text-sm mb-6 font-medium flex items-center gap-2">
               <span className="w-1.5 h-1.5 rounded-full bg-blue-400/70" />
-              All Skill Levels & Beginners
+              School & College Students
             </p>
           )}
 

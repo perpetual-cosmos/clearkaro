@@ -1,14 +1,14 @@
 import { Metadata } from "next";
 import { generatePageMetadata } from "@/lib/utils/metadata";
 import SchemaMarkup from "@/components/shared/SchemaMarkup";
-import { generateCourseSchema } from "@/lib/schema/jsonld";
+import { generateCourseSchema, generateBreadcrumbSchema } from "@/lib/schema/jsonld";
 import BookDemoModal from "@/components/shared/BookDemoModal";
 import OnlineFormatStrip from "@/components/shared/OnlineFormatStrip";
 import { Coffee, Target, Check } from "lucide-react";
 
 export const metadata: Metadata = generatePageMetadata({
-  title: "Java Programming Online | 1-on-1 Personalized Classes",
-  description: "Master Java and OOPs. Personal 1-on-1 coaching for ICSE school students and college placements. Learn the language that runs the world.",
+  title: "1-on-1 Online Java Classes | OOP & Placement Preparation",
+  description: "Learn Java with a personal tutor. OOP concepts, data structures, and interview preparation for school and college students. Book a free demo class.",
   path: "/coding/java",
 });
 
@@ -19,10 +19,18 @@ export default function JavaCodingPage() {
     provider: "ClearKaro",
   });
 
+  const breadcrumbSchema = generateBreadcrumbSchema([
+    { name: "Home", url: "https://clearkaro.in" },
+    { name: "Coding", url: "https://clearkaro.in/coding" },
+    { name: "Java", url: "https://clearkaro.in/coding/java" },
+  ]);
+
   return (
     <>
       <SchemaMarkup schema={courseSchema} />
-      
+      <SchemaMarkup schema={breadcrumbSchema} />
+
+
       <main className="min-h-screen pt-24 pb-16">
         {/* HERO */}
         <section className="container mx-auto px-4 md:px-6 pt-12 lg:pt-20 pb-16 text-center max-w-4xl">
@@ -30,7 +38,7 @@ export default function JavaCodingPage() {
             Learn Java. The Language that <span className="text-gold">Runs Half the World.</span>
           </h1>
           <p className="text-xl md:text-2xl text-muted-text mb-12 font-medium">
-            From ICSE school boards to billion-dollar enterprise apps — Java is everywhere. We make OOPs (Object Oriented Programming) intuitive, not confusing.
+            From ICSE school boards to billion-dollar enterprise apps  Java is everywhere. We make OOPs (Object Oriented Programming) intuitive, not confusing.
           </p>
           <div className="flex justify-center">
             <BookDemoModal>
@@ -50,7 +58,7 @@ export default function JavaCodingPage() {
               <Coffee className="w-12 h-12 text-gold mb-6" />
               <h2 className="text-3xl font-display font-bold text-primary mb-6">OOPs Made Easy</h2>
               <p className="text-lg text-muted-text leading-relaxed italic mb-8">
-                "We explain Classes and Objects using real-world examples — cars, banks, characters. When you understand the mental model, the code is simple."
+                "We explain Classes and Objects using real-world examples  cars, banks, characters. When you understand the mental model, the code is simple."
               </p>
             </div>
             <div className="bg-ink-card p-10 rounded-3xl border border-gold/20 shadow-2xl">

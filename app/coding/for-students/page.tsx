@@ -1,14 +1,14 @@
 import { Metadata } from "next";
 import { generatePageMetadata } from "@/lib/utils/metadata";
 import SchemaMarkup from "@/components/shared/SchemaMarkup";
-import { generateCourseSchema } from "@/lib/schema/jsonld";
+import { generateCourseSchema, generateBreadcrumbSchema } from "@/lib/schema/jsonld";
 import BookDemoModal from "@/components/shared/BookDemoModal";
 import OnlineFormatStrip from "@/components/shared/OnlineFormatStrip";
 import { Gamepad2, Target, Check } from "lucide-react";
 
 export const metadata: Metadata = generatePageMetadata({
-  title: "Coding for Kids & Students (Class 6–10) | Real Code, Not Blocks",
-  description: "Learn real coding logic. Personal 1-on-1 classes for school students focusing on Python, C++, or Java. No drag-and-drop, real skills.",
+  title: "Coding for School Students (Class 6–10) | Real Programming Classes",
+  description: "1-on-1 real coding classes for school students in Class 6–10. Python, C++, or Java — not drag-and-drop. Logic building and genuine programming skills. Free demo class.",
   path: "/coding/for-students",
 });
 
@@ -19,10 +19,18 @@ export default function CodingForStudentsPage() {
     provider: "ClearKaro",
   });
 
+  const breadcrumbSchema = generateBreadcrumbSchema([
+    { name: "Home", url: "https://clearkaro.in" },
+    { name: "Coding", url: "https://clearkaro.in/coding" },
+    { name: "Coding for School Students", url: "https://clearkaro.in/coding/for-students" },
+  ]);
+
   return (
     <>
       <SchemaMarkup schema={courseSchema} />
-      
+      <SchemaMarkup schema={breadcrumbSchema} />
+
+
       <main className="min-h-screen pt-24 pb-16">
         {/* HERO */}
         <section className="container mx-auto px-4 md:px-6 pt-12 lg:pt-20 pb-16 text-center max-w-4xl">
@@ -50,7 +58,7 @@ export default function CodingForStudentsPage() {
               <Gamepad2 className="w-12 h-12 text-gold mb-6" />
               <h2 className="text-3xl font-display font-bold text-primary mb-6">Real Skills Only</h2>
               <p className="text-lg text-muted-text leading-relaxed italic mb-8">
-                "We don't believe in 'toy' languages. We teach the same languages used by NASA and Google — just at a pace that makes sense for a student."
+                "We don't believe in 'toy' languages. We teach the same languages used by NASA and Google  just at a pace that makes sense for a student."
               </p>
             </div>
             <div className="bg-ink-card p-10 rounded-3xl border border-gold/20 shadow-2xl">

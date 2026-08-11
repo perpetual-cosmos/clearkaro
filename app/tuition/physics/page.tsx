@@ -1,28 +1,36 @@
 import { Metadata } from "next";
 import { generatePageMetadata } from "@/lib/utils/metadata";
 import SchemaMarkup from "@/components/shared/SchemaMarkup";
-import { generateCourseSchema } from "@/lib/schema/jsonld";
+import { generateCourseSchema, generateBreadcrumbSchema } from "@/lib/schema/jsonld";
 import BookDemoModal from "@/components/shared/BookDemoModal";
 import OnlineFormatStrip from "@/components/shared/OnlineFormatStrip";
 import { Check, ArrowRight, Zap, Target, Lightbulb } from "lucide-react";
 
 export const metadata: Metadata = generatePageMetadata({
-  title: "Online Physics Tuition Class 9–10 | Make Physics Click",
-  description: "Physics isn't hard, it's just been explained badly. 1-on-1 classes focusing on conceptual clarity for Class 9 and 10 students.",
+  title: "Online Physics Tuition for Class 9–10 | 1-on-1 Expert Tutors",
+  description: "1-on-1 online physics tuition for Class 9 and 10 students (CBSE & UP Board). Force, motion, electricity, light — made genuinely clear. Book a free demo class today.",
   path: "/tuition/physics",
 });
 
 export default function PhysicsTuitionPage() {
   const courseSchema = generateCourseSchema({
     name: "1-on-1 Online Physics Tuition",
-    description: "Force, motion, electricity, light — we show you the real-world connection to every physics concept.",
+    description: "Personalized physics tuition for Class 9 and 10 students covering force, motion, electricity, light, and more. CBSE and UP Board curriculum.",
     provider: "ClearKaro",
   });
+
+  const breadcrumbSchema = generateBreadcrumbSchema([
+    { name: "Home", url: "https://clearkaro.in" },
+    { name: "Tuition", url: "https://clearkaro.in/tuition" },
+    { name: "Physics", url: "https://clearkaro.in/tuition/physics" },
+  ]);
 
   return (
     <>
       <SchemaMarkup schema={courseSchema} />
-      
+      <SchemaMarkup schema={breadcrumbSchema} />
+
+
       <main className="min-h-screen pt-24 pb-16">
         {/* HERO */}
         <section className="container mx-auto px-4 md:px-6 pt-12 lg:pt-20 pb-16 text-center max-w-4xl">
@@ -30,7 +38,7 @@ export default function PhysicsTuitionPage() {
             Physics Isn't Hard. <span className="text-gold">It's Just Been Explained Badly.</span>
           </h1>
           <p className="text-xl md:text-2xl text-muted-text mb-12 font-medium">
-            Force, motion, electricity, light — these aren't abstract concepts. They're things happening around you right now. We show you that connection.
+            Force, motion, electricity, light  these aren't abstract concepts. They're things happening around you right now. We show you that connection.
           </p>
           <div className="flex justify-center">
             <BookDemoModal>
@@ -63,7 +71,7 @@ export default function PhysicsTuitionPage() {
                 <Lightbulb className="w-12 h-12 text-gold mb-6" />
                 <h2 className="text-3xl font-display font-bold text-primary mb-6">Real-world first. Formula second. Always.</h2>
                 <p className="text-lg text-muted-text leading-relaxed">
-                  We start with something you've seen — a fan, a falling phone, a moving car — then we derive the physics from it. When you understand the phenomenon, the math becomes easy.
+                  We start with something you've seen  a fan, a falling phone, a moving car  then we derive the physics from it. When you understand the phenomenon, the math becomes easy.
                 </p>
               </div>
               <div className="space-y-6">

@@ -3,10 +3,10 @@
 import { MessageCircle } from "lucide-react";
 import { motion } from "framer-motion";
 
+import { WHATSAPP_LINK } from "@/lib/constants/contact";
+
 export default function WhatsAppButton() {
-  const phoneNumber = "919000000000"; // Placeholder
-  const message = "Hi ClearKaro, I'm interested in booking a free demo class.";
-  const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
+  const whatsappUrl = WHATSAPP_LINK;
 
   return (
     <motion.a

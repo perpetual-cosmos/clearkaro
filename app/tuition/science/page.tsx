@@ -1,29 +1,37 @@
 import { Metadata } from "next";
 import { generatePageMetadata } from "@/lib/utils/metadata";
 import SchemaMarkup from "@/components/shared/SchemaMarkup";
-import { generateCourseSchema } from "@/lib/schema/jsonld";
+import { generateCourseSchema, generateBreadcrumbSchema } from "@/lib/schema/jsonld";
 import BookDemoModal from "@/components/shared/BookDemoModal";
 import OnlineFormatStrip from "@/components/shared/OnlineFormatStrip";
 import { Microscope, Target, Check } from "lucide-react";
 
 export const metadata: Metadata = generatePageMetadata({
-  title: "Online Science Tuition Class 5–8 | Build Curiosity",
-  description: "For Class 5 to 8, science is about building curiosity. We make every concept visual, logical, and genuinely interesting.",
+  title: "Online Science Tuition for Class 5–8 | 1-on-1 Expert Tutors",
+  description: "Personalized 1-on-1 online science tuition for Class 5 to 8 students (CBSE & UP Board). Physics, Chemistry, Biology concepts made visual and logical. Book a free demo class.",
   path: "/tuition/science",
 });
 
 export default function ScienceTuitionPage() {
   const courseSchema = generateCourseSchema({
     name: "1-on-1 Online Science Tuition (Class 5–8)",
-    description: "Curiosity-first approach to school science. Concepts before textbooks.",
+    description: "Curiosity-first approach to school science for Class 5–8 students. Covers Physics, Chemistry, and Biology topics from NCERT, CBSE and UP Board curricula.",
     provider: "ClearKaro",
   });
+
+  const breadcrumbSchema = generateBreadcrumbSchema([
+    { name: "Home", url: "https://clearkaro.in" },
+    { name: "Tuition", url: "https://clearkaro.in/tuition" },
+    { name: "Science", url: "https://clearkaro.in/tuition/science" },
+  ]);
 
   return (
     <>
       <SchemaMarkup schema={courseSchema} />
+      <SchemaMarkup schema={breadcrumbSchema} />
       
       <main className="min-h-screen pt-24 pb-16">
+
         {/* HERO */}
         <section className="container mx-auto px-4 md:px-6 pt-12 lg:pt-20 pb-16 text-center max-w-4xl">
           <h1 className="text-4xl md:text-5xl lg:text-7xl font-display font-bold text-primary mb-6 leading-tight">

@@ -5,8 +5,10 @@ import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, ChevronDown, MessageSquare } from "lucide-react";
 import BookDemoButton from "../shared/BookDemoButton";
+import { WHATSAPP_LINK } from "@/lib/constants/contact";
 
 const NAV_LINKS = [
+  { name: "Home", href: "/" },
   {
     name: "Tuition",
     href: "/tuition",
@@ -93,7 +95,9 @@ export default function Navbar() {
         {/* CTAs */}
         <div className="hidden lg:flex items-center gap-4">
           <Link
-            href="https://wa.me/919000000000"
+            href={WHATSAPP_LINK}
+            target="_blank"
+            rel="noopener noreferrer"
             className="flex items-center gap-2 text-sm font-bold uppercase tracking-widest text-primary hover:text-gold transition-colors"
           >
             <MessageSquare size={18} className="text-gold" />
@@ -150,7 +154,9 @@ export default function Navbar() {
 
             <div className="mt-auto flex flex-col gap-4">
               <Link
-                href="https://wa.me/919000000000"
+                href={WHATSAPP_LINK}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="w-full h-14 border border-brand-border rounded-xl flex items-center justify-center gap-3 text-lg font-bold text-primary"
               >
                 <MessageSquare className="text-gold" /> WhatsApp Us

@@ -47,7 +47,7 @@ export default function HeroSection() {
               transition={{ delay: 0.4, duration: 0.8 }}
               className="text-lg md:text-xl text-muted-text max-w-xl mb-10 leading-relaxed"
             >
-              1-on-1 personalized tuition for Class 5–10, Coding, & Interview Prep. 
+              1-on-1 personalized coding & tuition for School Students (Class 5–12) and College Students. 
               Ask questions freely. Master concepts at your own natural pace.
             </motion.p>
 
