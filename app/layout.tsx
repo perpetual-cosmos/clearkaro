@@ -6,23 +6,28 @@ import Footer from "@/components/layout/Footer";
 import WhatsAppButton from "@/components/shared/WhatsAppButton";
 import SchemaMarkup from "@/components/shared/SchemaMarkup";
 import { generateWebSiteSchema, generateFounderPersonSchema } from "@/lib/schema/jsonld";
+import BackgroundPattern from "@/components/ui/BackgroundPattern";
+import { SITE_URL } from "@/lib/constants/site";
 
 const syne = Syne({
   variable: "--font-syne",
   subsets: ["latin"],
   weight: ["400", "600", "700", "800"],
+  display: "swap",
 });
 
 const dmSans = DM_Sans({
   variable: "--font-dm-sans",
   subsets: ["latin"],
   weight: ["300", "400", "500"],
+  display: "swap",
 });
 
 const dmMono = DM_Mono({
   variable: "--font-dm-mono",
   subsets: ["latin"],
   weight: ["400", "500"],
+  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -31,7 +36,7 @@ export const metadata: Metadata = {
     template: "%s | ClearKaro",
   },
   description: "Personalized 1-on-1 online coding and academic tuition for school and college students across India. Learn Python, Java, C++, MERN Stack, Maths, Science & Physics with expert tutors. Free demo class available.",
-  metadataBase: new URL("https://clearkaro.in"),
+  metadataBase: new URL(SITE_URL),
   alternates: {
     canonical: "/",
   },
@@ -48,7 +53,7 @@ export const metadata: Metadata = {
     "ClearKaro",
     "Tarun Singh tutor"
   ],
-  authors: [{ name: "Tarun Singh", url: "https://clearkaro.in/about" }],
+  authors: [{ name: "Tarun Singh", url: `${SITE_URL}/about` }],
   creator: "Tarun Singh",
   publisher: "ClearKaro",
   robots: {
@@ -65,7 +70,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_IN",
-    url: "https://clearkaro.in",
+    url: SITE_URL,
     siteName: "ClearKaro",
     title: "ClearKaro | 1-on-1 Online Coding & Tuition for Students in India",
     description: "Personalized 1-on-1 online coding and academic tuition for school and college students. Python, Java, C++, MERN, Maths, Science & Physics. Free demo class.",
@@ -78,6 +83,7 @@ export const metadata: Metadata = {
       },
     ],
   },
+
   twitter: {
     card: "summary_large_image",
     title: "ClearKaro | 1-on-1 Online Coding & Tuition for Students",
@@ -86,9 +92,8 @@ export const metadata: Metadata = {
   },
 };
 
-import BackgroundPattern from "@/components/ui/BackgroundPattern";
-
 export default function RootLayout({
+
   children,
 }: Readonly<{
   children: React.ReactNode;

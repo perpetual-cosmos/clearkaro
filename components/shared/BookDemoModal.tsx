@@ -1,11 +1,20 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import {
   Dialog,
   DialogContent,
   DialogTrigger,
 } from "@/components/ui/dialog";
-import DemoBookingForm from "@/components/forms/DemoBookingForm";
+
+const DemoBookingForm = dynamic(() => import("@/components/forms/DemoBookingForm"), {
+  loading: () => (
+    <div className="h-64 flex items-center justify-center text-muted-text">
+      Loading booking form...
+    </div>
+  ),
+  ssr: false,
+});
 
 interface BookDemoModalProps {
   children: React.ReactNode;
@@ -24,3 +33,4 @@ export default function BookDemoModal({ children }: BookDemoModalProps) {
     </Dialog>
   );
 }
+

@@ -11,6 +11,7 @@ import { faqs } from "@/lib/constants/faqs";
 import { testimonials } from "@/lib/constants/testimonials";
 import { Check, Play, MapPin } from "lucide-react";
 import { WHATSAPP_LINK } from "@/lib/constants/contact";
+import { SITE_URL } from "@/lib/constants/site";
 
 export const metadata: Metadata = generatePageMetadata({
   title: "Online Tuition for Class 5–10 | Maths, Science, Physics | 1-on-1",
@@ -25,12 +26,12 @@ export default function TuitionHubPage() {
   const serviceSchema = generateServiceSchema({
     name: "1-on-1 Online Tuition for School Students",
     description: "Personalized online tuition for students in Class 5–10. Subjects include Mathematics, Science, Physics, Chemistry, and Biology. Live 1-on-1 sessions via Zoom/Google Meet.",
-    url: "https://clearkaro.in/tuition",
+    url: `${SITE_URL}/tuition`,
     audience: "School Students Class 5 to 10",
   });
   const breadcrumbSchema = generateBreadcrumbSchema([
-    { name: "Home", url: "https://clearkaro.in" },
-    { name: "Tuition", url: "https://clearkaro.in/tuition" },
+    { name: "Home", url: SITE_URL },
+    { name: "Tuition", url: `${SITE_URL}/tuition` },
   ]);
 
 

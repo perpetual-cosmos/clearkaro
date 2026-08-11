@@ -5,6 +5,7 @@ import { generateCourseSchema, generateBreadcrumbSchema } from "@/lib/schema/jso
 import BookDemoModal from "@/components/shared/BookDemoModal";
 import OnlineFormatStrip from "@/components/shared/OnlineFormatStrip";
 import { Check, ArrowRight, Zap, Target, Lightbulb } from "lucide-react";
+import { SITE_URL } from "@/lib/constants/site";
 
 export const metadata: Metadata = generatePageMetadata({
   title: "Online Physics Tuition for Class 9–10 | 1-on-1 Expert Tutors",
@@ -20,9 +21,9 @@ export default function PhysicsTuitionPage() {
   });
 
   const breadcrumbSchema = generateBreadcrumbSchema([
-    { name: "Home", url: "https://clearkaro.in" },
-    { name: "Tuition", url: "https://clearkaro.in/tuition" },
-    { name: "Physics", url: "https://clearkaro.in/tuition/physics" },
+    { name: "Home", url: SITE_URL },
+    { name: "Tuition", url: `${SITE_URL}/tuition` },
+    { name: "Physics", url: `${SITE_URL}/tuition/physics` },
   ]);
 
   return (

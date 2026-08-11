@@ -98,4 +98,21 @@
   .glass {
     @apply bg-ink/80 backdrop-blur-md border border-white/5;
   }
+  .animate-float-slow {
+    animation: floatSlow 8s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes floatSlow {
+  0% {
+    transform: translateY(-12px);
+    opacity: 0.15;
+  }
+  50% {
+    opacity: 0.35;
+  }
+  100% {
+    transform: translateY(12px);
+    opacity: 0.15;
+  }
 }

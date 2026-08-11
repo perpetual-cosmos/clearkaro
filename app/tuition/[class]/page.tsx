@@ -9,6 +9,7 @@ import OnlineFormatStrip from "@/components/shared/OnlineFormatStrip";
 import PricingCard from "@/components/shared/PricingCard";
 import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "@/components/ui/accordion";
 import { Check, Target, Clock, ArrowRight, HelpCircle } from "lucide-react";
+import { SITE_URL } from "@/lib/constants/site";
 
 export async function generateStaticParams() {
   return courses.filter(c => c.category === 'tuition').map((course) => ({
@@ -38,9 +39,9 @@ export default async function TuitionClassPage(props: { params: Promise<{ class:
   }
 
   const breadcrumbSchema = generateBreadcrumbSchema([
-    { name: "Home", url: "https://clearkaro.in" },
-    { name: "Tuition", url: "https://clearkaro.in/tuition" },
-    { name: course.name, url: `https://clearkaro.in/tuition/${params.class}` },
+    { name: "Home", url: SITE_URL },
+    { name: "Tuition", url: `${SITE_URL}/tuition` },
+    { name: course.name, url: `${SITE_URL}/tuition/${params.class}` },
   ]);
 
   const subjects = [

@@ -5,6 +5,7 @@ import { generateCourseSchema, generateBreadcrumbSchema } from "@/lib/schema/jso
 import BookDemoModal from "@/components/shared/BookDemoModal";
 import OnlineFormatStrip from "@/components/shared/OnlineFormatStrip";
 import { Gamepad2, Target, Check } from "lucide-react";
+import { SITE_URL } from "@/lib/constants/site";
 
 export const metadata: Metadata = generatePageMetadata({
   title: "Coding for School Students (Class 6–10) | Real Programming Classes",
@@ -20,9 +21,9 @@ export default function CodingForStudentsPage() {
   });
 
   const breadcrumbSchema = generateBreadcrumbSchema([
-    { name: "Home", url: "https://clearkaro.in" },
-    { name: "Coding", url: "https://clearkaro.in/coding" },
-    { name: "Coding for School Students", url: "https://clearkaro.in/coding/for-students" },
+    { name: "Home", url: SITE_URL },
+    { name: "Coding", url: `${SITE_URL}/coding` },
+    { name: "Coding for School Students", url: `${SITE_URL}/coding/for-students` },
   ]);
 
   return (

@@ -108,6 +108,9 @@ export default function Navbar() {
 
         {/* Mobile Toggle */}
         <button
+          type="button"
+          aria-label="Toggle navigation menu"
+          aria-expanded={mobileMenuOpen}
           className="lg:hidden text-primary p-2"
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
         >

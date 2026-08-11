@@ -8,6 +8,7 @@ import OnlineFormatStrip from "@/components/shared/OnlineFormatStrip";
 import SubjectCard from "@/components/shared/SubjectCard";
 import FAQAccordion from "@/components/shared/FAQAccordion";
 import { MapPin, Check, MonitorPlay, Zap, ArrowRight } from "lucide-react";
+import { SITE_URL } from "@/lib/constants/site";
 
 export async function generateStaticParams() {
   return cities.map((city) => ({
@@ -37,9 +38,9 @@ export default async function CityPage(props: { params: Promise<{ city: string }
   }
 
   const breadcrumbSchema = generateBreadcrumbSchema([
-    { name: "Home", url: "https://clearkaro.in" },
-    { name: "Locations", url: "https://clearkaro.in/locations" },
-    { name: city.name, url: `https://clearkaro.in/locations/${city.slug}` },
+    { name: "Home", url: SITE_URL },
+    { name: "Locations", url: `${SITE_URL}/locations` },
+    { name: city.name, url: `${SITE_URL}/locations/${city.slug}` },
   ]);
 
   const subjects = [

@@ -1,9 +1,10 @@
 import { MetadataRoute } from 'next';
 import { cities } from '@/lib/constants/cities';
 import { courses } from '@/lib/constants/courses';
+import { SITE_URL } from '@/lib/constants/site';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = 'https://clearkaro.in';
+  const baseUrl = SITE_URL;
 
   // Static pages
   const staticPages = [
@@ -15,8 +16,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { route: '/pricing', priority: 0.85 },
     { route: '/book-demo', priority: 0.85 },
     { route: '/locations', priority: 0.75 },
-    { route: '/resources', priority: 0.7 },
-    { route: '/reviews', priority: 0.7 },
   ].map(({ route, priority }) => ({
     url: `${baseUrl}${route}`,
     lastModified: new Date(),

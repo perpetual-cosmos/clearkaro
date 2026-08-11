@@ -1,4 +1,5 @@
 import { Metadata } from "next";
+import { SITE_URL } from "@/lib/constants/site";
 
 interface PageMetadataProps {
   title: string;
@@ -15,7 +16,7 @@ export function generatePageMetadata({
   ogImage = "/og-image.jpg",
   noIndex = false,
 }: PageMetadataProps): Metadata {
-  const url = `https://clearkaro.in${path}`;
+  const url = `${SITE_URL}${path}`;
   
   return {
     title,

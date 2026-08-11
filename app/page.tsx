@@ -1,4 +1,4 @@
-import Metadata from "next";
+import type { Metadata } from "next";
 import HeroSection from "@/components/home/HeroSection";
 import SubjectsGrid from "@/components/home/SubjectsGrid";
 import HowItWorks from "@/components/home/HowItWorks";
@@ -9,12 +9,12 @@ import FAQAccordion from "@/components/shared/FAQAccordion";
 import { faqs } from "@/lib/constants/faqs";
 import SchemaMarkup from "@/components/shared/SchemaMarkup";
 import { generateOrganizationSchema, generateFAQSchema } from "@/lib/schema/jsonld";
-import type { Metadata as NextMetadata } from "next";
+import { SITE_URL } from "@/lib/constants/site";
 
-export const metadata: NextMetadata = {
+export const metadata: Metadata = {
   title: "ClearKaro | 1-on-1 Online Coding & Tuition for Students in India",
   description: "Personalized 1-on-1 online coding and academic tuition for school and college students across India. Learn Python, Java, C++, MERN Stack, Maths, Science & Physics. Free demo class — no commitment.",
-  alternates: { canonical: "https://clearkaro.in" },
+  alternates: { canonical: SITE_URL },
 };
 
 export default function Home() {

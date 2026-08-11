@@ -7,6 +7,7 @@ import OnlineFormatStrip from "@/components/shared/OnlineFormatStrip";
 import FAQAccordion from "@/components/shared/FAQAccordion";
 import { WHATSAPP_LINK } from "@/lib/constants/contact";
 import { Layers, BrainCircuit, Code2, Target, Check, HelpCircle, ArrowRight } from "lucide-react";
+import { SITE_URL } from "@/lib/constants/site";
 
 export const metadata: Metadata = generatePageMetadata({
   title: "Coding Interview & Placement Preparation | 1-on-1 Online Coaching",
@@ -18,14 +19,14 @@ export default function InterviewPrepPage() {
   const serviceSchema = generateServiceSchema({
     name: "1-on-1 Coding Interview and Placement Preparation",
     description: "Personalized 1-on-1 coaching for B.Tech and college students preparing for software engineering placements and coding interviews.",
-    url: "https://clearkaro.in/interview-prep",
+    url: `${SITE_URL}/interview-prep`,
     audience: "B.Tech and College Students preparing for placements",
   });
 
   const breadcrumbSchema = generateBreadcrumbSchema([
-    { name: "Home", url: "https://clearkaro.in" },
-    { name: "Coding", url: "https://clearkaro.in/coding" },
-    { name: "Interview Prep", url: "https://clearkaro.in/interview-prep" },
+    { name: "Home", url: SITE_URL },
+    { name: "Coding", url: `${SITE_URL}/coding` },
+    { name: "Interview Prep", url: `${SITE_URL}/interview-prep` },
   ]);
 
   const prepFaqs = [

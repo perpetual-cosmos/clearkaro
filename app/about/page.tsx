@@ -7,6 +7,7 @@ import TutorCard from "@/components/shared/TutorCard";
 import BookDemoModal from "@/components/shared/BookDemoModal";
 import { ShieldCheck, MonitorPlay, Clock, FileVideo, MessageSquare, RefreshCw } from "lucide-react";
 import { WHATSAPP_LINK } from "@/lib/constants/contact";
+import { SITE_URL } from "@/lib/constants/site";
 
 export const metadata: Metadata = generatePageMetadata({
   title: "About ClearKaro & Founder Tarun Singh | Online Tutoring India",
@@ -16,8 +17,8 @@ export const metadata: Metadata = generatePageMetadata({
 
 export default function AboutPage() {
   const breadcrumbSchema = generateBreadcrumbSchema([
-    { name: "Home", url: "https://clearkaro.in" },
-    { name: "About", url: "https://clearkaro.in/about" },
+    { name: "Home", url: SITE_URL },
+    { name: "About", url: `${SITE_URL}/about` },
   ]);
 
   const tutors = [

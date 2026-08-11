@@ -5,6 +5,7 @@ import { generateCourseSchema, generateBreadcrumbSchema } from "@/lib/schema/jso
 import BookDemoModal from "@/components/shared/BookDemoModal";
 import OnlineFormatStrip from "@/components/shared/OnlineFormatStrip";
 import { Microscope, Target, Check } from "lucide-react";
+import { SITE_URL } from "@/lib/constants/site";
 
 export const metadata: Metadata = generatePageMetadata({
   title: "Online Science Tuition for Class 5–8 | 1-on-1 Expert Tutors",
@@ -20,9 +21,9 @@ export default function ScienceTuitionPage() {
   });
 
   const breadcrumbSchema = generateBreadcrumbSchema([
-    { name: "Home", url: "https://clearkaro.in" },
-    { name: "Tuition", url: "https://clearkaro.in/tuition" },
-    { name: "Science", url: "https://clearkaro.in/tuition/science" },
+    { name: "Home", url: SITE_URL },
+    { name: "Tuition", url: `${SITE_URL}/tuition` },
+    { name: "Science", url: `${SITE_URL}/tuition/science` },
   ]);
 
   return (

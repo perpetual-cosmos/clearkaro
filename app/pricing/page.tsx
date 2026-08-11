@@ -6,6 +6,7 @@ import PricingCard from "@/components/shared/PricingCard";
 import BookDemoModal from "@/components/shared/BookDemoModal";
 import FAQAccordion from "@/components/shared/FAQAccordion";
 import { Check, Video, FileVideo, MessageCircle, BarChart3, RefreshCw, Gift } from "lucide-react";
+import { SITE_URL } from "@/lib/constants/site";
 
 export const metadata: Metadata = generatePageMetadata({
   title: "Pricing | Transparent 1-on-1 Online Tuition & Coding Fees",
@@ -15,8 +16,8 @@ export const metadata: Metadata = generatePageMetadata({
 
 export default function PricingPage() {
   const breadcrumbSchema = generateBreadcrumbSchema([
-    { name: "Home", url: "https://clearkaro.in" },
-    { name: "Pricing", url: "https://clearkaro.in/pricing" },
+    { name: "Home", url: SITE_URL },
+    { name: "Pricing", url: `${SITE_URL}/pricing` },
   ]);
 
   const pricingFaqs = [

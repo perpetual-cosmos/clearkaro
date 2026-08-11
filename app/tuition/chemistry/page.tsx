@@ -5,6 +5,7 @@ import { generateCourseSchema, generateBreadcrumbSchema } from "@/lib/schema/jso
 import BookDemoModal from "@/components/shared/BookDemoModal";
 import OnlineFormatStrip from "@/components/shared/OnlineFormatStrip";
 import { FlaskConical, Target, Check } from "lucide-react";
+import { SITE_URL } from "@/lib/constants/site";
 
 export const metadata: Metadata = generatePageMetadata({
   title: "Online Chemistry Tuition for Class 9–10 | 1-on-1 Expert Tutors",
@@ -20,9 +21,9 @@ export default function ChemistryTuitionPage() {
   });
 
   const breadcrumbSchema = generateBreadcrumbSchema([
-    { name: "Home", url: "https://clearkaro.in" },
-    { name: "Tuition", url: "https://clearkaro.in/tuition" },
-    { name: "Chemistry", url: "https://clearkaro.in/tuition/chemistry" },
+    { name: "Home", url: SITE_URL },
+    { name: "Tuition", url: `${SITE_URL}/tuition` },
+    { name: "Chemistry", url: `${SITE_URL}/tuition/chemistry` },
   ]);
 
   return (

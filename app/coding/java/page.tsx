@@ -5,6 +5,7 @@ import { generateCourseSchema, generateBreadcrumbSchema } from "@/lib/schema/jso
 import BookDemoModal from "@/components/shared/BookDemoModal";
 import OnlineFormatStrip from "@/components/shared/OnlineFormatStrip";
 import { Coffee, Target, Check } from "lucide-react";
+import { SITE_URL } from "@/lib/constants/site";
 
 export const metadata: Metadata = generatePageMetadata({
   title: "1-on-1 Online Java Classes | OOP & Placement Preparation",
@@ -20,9 +21,9 @@ export default function JavaCodingPage() {
   });
 
   const breadcrumbSchema = generateBreadcrumbSchema([
-    { name: "Home", url: "https://clearkaro.in" },
-    { name: "Coding", url: "https://clearkaro.in/coding" },
-    { name: "Java", url: "https://clearkaro.in/coding/java" },
+    { name: "Home", url: SITE_URL },
+    { name: "Coding", url: `${SITE_URL}/coding` },
+    { name: "Java", url: `${SITE_URL}/coding/java` },
   ]);
 
   return (

@@ -5,6 +5,7 @@ import { generateCourseSchema, generateBreadcrumbSchema } from "@/lib/schema/jso
 import BookDemoModal from "@/components/shared/BookDemoModal";
 import OnlineFormatStrip from "@/components/shared/OnlineFormatStrip";
 import { Terminal, Target, Check } from "lucide-react";
+import { SITE_URL } from "@/lib/constants/site";
 
 export const metadata: Metadata = generatePageMetadata({
   title: "1-on-1 Online C++ Classes | Programming Fundamentals",
@@ -20,9 +21,9 @@ export default function CPPCodingPage() {
   });
 
   const breadcrumbSchema = generateBreadcrumbSchema([
-    { name: "Home", url: "https://clearkaro.in" },
-    { name: "Coding", url: "https://clearkaro.in/coding" },
-    { name: "C++", url: "https://clearkaro.in/coding/cpp" },
+    { name: "Home", url: SITE_URL },
+    { name: "Coding", url: `${SITE_URL}/coding` },
+    { name: "C++", url: `${SITE_URL}/coding/cpp` },
   ]);
 
   return (

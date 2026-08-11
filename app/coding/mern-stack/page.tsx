@@ -5,6 +5,7 @@ import { generateCourseSchema, generateBreadcrumbSchema } from "@/lib/schema/jso
 import BookDemoModal from "@/components/shared/BookDemoModal";
 import OnlineFormatStrip from "@/components/shared/OnlineFormatStrip";
 import { LayoutTemplate, Target, Check } from "lucide-react";
+import { SITE_URL } from "@/lib/constants/site";
 
 export const metadata: Metadata = generatePageMetadata({
   title: "1-on-1 MERN Stack Course Online | Full Stack Web Development",
@@ -20,9 +21,9 @@ export default function MERNStackPage() {
   });
 
   const breadcrumbSchema = generateBreadcrumbSchema([
-    { name: "Home", url: "https://clearkaro.in" },
-    { name: "Coding", url: "https://clearkaro.in/coding" },
-    { name: "MERN Stack", url: "https://clearkaro.in/coding/mern-stack" },
+    { name: "Home", url: SITE_URL },
+    { name: "Coding", url: `${SITE_URL}/coding` },
+    { name: "MERN Stack", url: `${SITE_URL}/coding/mern-stack` },
   ]);
 
   return (

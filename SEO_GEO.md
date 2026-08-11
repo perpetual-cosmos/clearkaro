@@ -1,4 +1,4 @@
-Project: SEO & GEO optimization for ClearKaro (clearkaro.in) — a Next.js tutoring website founded by Tarun Singh.
+Project: SEO & GEO optimization for ClearKaro (clearkaro.vercel.app) — a Next.js tutoring website founded by Tarun Singh.
 
 Tech Stack: Next.js 16 App Router, React 19, TypeScript, Tailwind v4, shadcn/ui, Framer Motion. All schema uses next/script via a SchemaMarkup component.
 
@@ -27,21 +27,21 @@ A. generateFounderPersonSchema() — Schema.org Person for Tarun Singh:
 name: "Tarun Singh"
 jobTitle: "Founder & Coding Tutor"
 description: "Tarun Singh is a B.Tech graduate and the founder of ClearKaro, an online tutoring platform based in Kanpur, Uttar Pradesh. He specializes in programming education, coding mentorship, and personalized academic tuition for school and college students across India."
-url: "https://clearkaro.in/about"
-image: "https://clearkaro.in/tarunsinghmod.png"
+url: "https://clearkaro.vercel.app/about"
+image: "https://clearkaro.vercel.app/tarunsinghmod.png"
 alumniOf: EducationalOrganization with name "B.Tech Engineering College"
 knowsAbout: array — ["Programming","Coding","Python","Java","C++","MERN Stack","Mathematics","Physics","Computer Science","Online Tutoring","Placement Preparation","Coding Interview Preparation"]
 hasOccupation: Occupation — name "Online Tutor and Coding Mentor", occupationalCategory "Education", skills "Programming, Mathematics, Physics, Online Teaching"
-worksFor: EducationalOrganization — name "ClearKaro", url "https://clearkaro.in"
+worksFor: EducationalOrganization — name "ClearKaro", url "https://clearkaro.vercel.app"
 address: PostalAddress — addressLocality "Kanpur", addressRegion "Uttar Pradesh", addressCountry "IN"
-sameAs: ["https://clearkaro.in","https://clearkaro.in/about"]
+sameAs: ["https://clearkaro.vercel.app","https://clearkaro.vercel.app/about"]
 
 B. generateWebSiteSchema() — Schema.org WebSite:
 
-name: "ClearKaro", url: "https://clearkaro.in"
+name: "ClearKaro", url: "https://clearkaro.vercel.app"
 inLanguage: ["en-IN","hi"]
 publisher: EducationalOrganization — name "ClearKaro"
-potentialAction: SearchAction with urlTemplate "https://clearkaro.in/search?q={search_term_string}" and query-input: "required name=search_term_string"
+potentialAction: SearchAction with urlTemplate "https://clearkaro.vercel.app/search?q={search_term_string}" and query-input: "required name=search_term_string"
 
 C. generateServiceSchema(service: { name, description, url, audience }) — Schema.org Service:
 
@@ -58,12 +58,12 @@ maps each item to ListItem with position (1-indexed), name, and item (url)
 E. Improve generateOrganizationSchema() — replace existing with:
 
 @type: "EducationalOrganization"
-logo: ImageObject with url "https://clearkaro.in/logo.png", width 512, height 512
+logo: ImageObject with url "https://clearkaro.vercel.app/logo.png", width 512, height 512
 description: "ClearKaro is an online tutoring platform founded by Tarun Singh (B.Tech graduate) offering 1-on-1 personalized coding and academic tuition for school and college students across India. Subjects include Mathematics, Science, Physics, Chemistry, Biology, Python, Java, C++, and MERN Stack."
 foundingLocation: Place with name "Kanpur, Uttar Pradesh, India"
 address: PostalAddress — addressLocality "Kanpur", addressRegion "Uttar Pradesh", addressCountry "IN"
 areaServed: Country India
-availableChannel: ServiceChannel — serviceType "Online", serviceUrl "https://clearkaro.in"
+availableChannel: ServiceChannel — serviceType "Online", serviceUrl "https://clearkaro.vercel.app"
 knowsAbout: array of all teaching subjects (Maths, Physics, Science, Chemistry, Biology, Python, Java, C++, MERN Stack, CBSE, UP Board, Coding for Students, Placement Preparation)
 Keep existing sameAs array
 TASK 3 — Update app/layout.tsx
@@ -83,10 +83,10 @@ export const metadata: Metadata = {
     template: "%s | ClearKaro",
   },
   description: "Personalized 1-on-1 online coding and academic tuition for school and college students across India. Learn Python, Java, C++, MERN Stack, Maths, Science & Physics with expert tutors. Free demo class available.",
-  metadataBase: new URL("https://clearkaro.in"),
+  metadataBase: new URL("https://clearkaro.vercel.app"),
   alternates: { canonical: "/" },
   keywords: ["online tuition India","1-on-1 coding classes","personalized tutoring","maths tutor India","physics tutor India","coding tutor India","Python classes for students","Java tutor","online learning India","ClearKaro","Tarun Singh tutor"],
-  authors: [{ name: "Tarun Singh", url: "https://clearkaro.in/about" }],
+  authors: [{ name: "Tarun Singh", url: "https://clearkaro.vercel.app/about" }],
   creator: "Tarun Singh",
   publisher: "ClearKaro",
   robots: {
@@ -97,7 +97,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_IN",
-    url: "https://clearkaro.in",
+    url: "https://clearkaro.vercel.app",
     siteName: "ClearKaro",
     title: "ClearKaro | 1-on-1 Online Coding & Tuition for Students in India",
     description: "Personalized 1-on-1 online coding and academic tuition for school and college students. Python, Java, C++, MERN, Maths, Science & Physics. Free demo class.",
@@ -126,7 +126,7 @@ tsx
 export const metadata: Metadata = {
   title: "ClearKaro | 1-on-1 Online Coding & Tuition for Students in India",
   description: "Personalized 1-on-1 online coding and academic tuition for school and college students across India. Learn Python, Java, C++, MERN Stack, Maths, Science & Physics. Free demo class — no commitment.",
-  alternates: { canonical: "https://clearkaro.in" },
+  alternates: { canonical: "https://clearkaro.vercel.app" },
 };
 
 C. Add <SchemaMarkup schema={generateFAQSchema(faqs)} /> alongside the existing OrganizationSchema SchemaMarkup.
@@ -152,8 +152,8 @@ C. Inside the page function, before the return, add:
 
 tsx
 const breadcrumbSchema = generateBreadcrumbSchema([
-  { name: "Home", url: "https://clearkaro.in" },
-  { name: "About", url: "https://clearkaro.in/about" },
+  { name: "Home", url: "https://clearkaro.vercel.app" },
+  { name: "About", url: "https://clearkaro.vercel.app/about" },
 ]);
 
 D. Add to JSX alongside existing SchemaMarkup:
@@ -179,12 +179,12 @@ tsx
 const serviceSchema = generateServiceSchema({
   name: "1-on-1 Online Coding Classes",
   description: "Personalized one-on-one online coding classes for school and college students across India. Learn Python, Java, C++, and MERN Stack with expert tutors.",
-  url: "https://clearkaro.in/coding",
+  url: "https://clearkaro.vercel.app/coding",
   audience: "School and College Students",
 });
 const breadcrumbSchema = generateBreadcrumbSchema([
-  { name: "Home", url: "https://clearkaro.in" },
-  { name: "Coding", url: "https://clearkaro.in/coding" },
+  { name: "Home", url: "https://clearkaro.vercel.app" },
+  { name: "Coding", url: "https://clearkaro.vercel.app/coding" },
 ]);
 
 D. Add both to JSX alongside existing SchemaMarkup.
@@ -204,12 +204,12 @@ tsx
 const serviceSchema = generateServiceSchema({
   name: "1-on-1 Online Tuition for School Students",
   description: "Personalized online tuition for students in Class 5–10. Subjects include Mathematics, Science, Physics, Chemistry, and Biology. Live 1-on-1 sessions via Zoom/Google Meet.",
-  url: "https://clearkaro.in/tuition",
+  url: "https://clearkaro.vercel.app/tuition",
   audience: "School Students Class 5 to 10",
 });
 const breadcrumbSchema = generateBreadcrumbSchema([
-  { name: "Home", url: "https://clearkaro.in" },
-  { name: "Tuition", url: "https://clearkaro.in/tuition" },
+  { name: "Home", url: "https://clearkaro.vercel.app" },
+  { name: "Tuition", url: "https://clearkaro.vercel.app/tuition" },
 ]);
 
 D. Add both to JSX.
@@ -229,9 +229,9 @@ D. Add breadcrumb:
 
 tsx
 const breadcrumbSchema = generateBreadcrumbSchema([
-  { name: "Home", url: "https://clearkaro.in" },
-  { name: "Tuition", url: "https://clearkaro.in/tuition" },
-  { name: "Physics", url: "https://clearkaro.in/tuition/physics" },
+  { name: "Home", url: "https://clearkaro.vercel.app" },
+  { name: "Tuition", url: "https://clearkaro.vercel.app/tuition" },
+  { name: "Physics", url: "https://clearkaro.vercel.app/tuition/physics" },
 ]);
 
 And add <SchemaMarkup schema={breadcrumbSchema} /> to JSX.
@@ -253,9 +253,9 @@ D. Add breadcrumb:
 
 tsx
 const breadcrumbSchema = generateBreadcrumbSchema([
-  { name: "Home", url: "https://clearkaro.in" },
-  { name: "Tuition", url: "https://clearkaro.in/tuition" },
-  { name: "Mathematics", url: "https://clearkaro.in/tuition/maths" },
+  { name: "Home", url: "https://clearkaro.vercel.app" },
+  { name: "Tuition", url: "https://clearkaro.vercel.app/tuition" },
+  { name: "Mathematics", url: "https://clearkaro.vercel.app/tuition/maths" },
 ]);
 TASK 10 — Update app/tuition/science/page.tsx
 
@@ -272,9 +272,9 @@ D. Add:
 
 tsx
 const breadcrumbSchema = generateBreadcrumbSchema([
-  { name: "Home", url: "https://clearkaro.in" },
-  { name: "Tuition", url: "https://clearkaro.in/tuition" },
-  { name: "Science", url: "https://clearkaro.in/tuition/science" },
+  { name: "Home", url: "https://clearkaro.vercel.app" },
+  { name: "Tuition", url: "https://clearkaro.vercel.app/tuition" },
+  { name: "Science", url: "https://clearkaro.vercel.app/tuition/science" },
 ]);
 
 And inject <SchemaMarkup schema={breadcrumbSchema} /> alongside existing course schema markup.
@@ -298,7 +298,7 @@ path: /interview-prep
 
 Schemas to inject:
 
-generateServiceSchema — name "1-on-1 Coding Interview and Placement Preparation", audience "B.Tech and College Students preparing for placements", url "https://clearkaro.in/interview-prep"
+generateServiceSchema — name "1-on-1 Coding Interview and Placement Preparation", audience "B.Tech and College Students preparing for placements", url "https://clearkaro.vercel.app/interview-prep"
 generateFAQSchema — with 5 FAQs:
 Q: "Who is this placement preparation course for?" A: "B.Tech students, college students, and final-year undergraduates preparing for campus placements and software developer roles."
 Q: "What topics are covered?" A: Data Structures (arrays, linked lists, trees, graphs, stacks, queues), Algorithms (sorting, searching, dynamic programming, recursion), OOP, time/space complexity, coding problem-solving strategies, and mock technical interviews.
@@ -393,9 +393,9 @@ Import generateBreadcrumbSchema. Inside generateMetadata, it already has access 
 
 tsx
 const breadcrumbSchema = generateBreadcrumbSchema([
-  { name: "Home", url: "https://clearkaro.in" },
-  { name: "Locations", url: "https://clearkaro.in/locations" },
-  { name: city.name, url: `https://clearkaro.in/locations/${city.slug}` },
+  { name: "Home", url: "https://clearkaro.vercel.app" },
+  { name: "Locations", url: "https://clearkaro.vercel.app/locations" },
+  { name: city.name, url: `https://clearkaro.vercel.app/locations/${city.slug}` },
 ]);
 
 And inject <SchemaMarkup schema={breadcrumbSchema} /> alongside existing schemas.
@@ -408,8 +408,8 @@ Add breadcrumb:
 
 tsx
 const breadcrumbSchema = generateBreadcrumbSchema([
-  { name: "Home", url: "https://clearkaro.in" },
-  { name: "Pricing", url: "https://clearkaro.in/pricing" },
+  { name: "Home", url: "https://clearkaro.vercel.app" },
+  { name: "Pricing", url: "https://clearkaro.vercel.app/pricing" },
 ]);
 AFTER ALL TASKS — Run a build
 bash

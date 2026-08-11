@@ -5,6 +5,7 @@ import SchemaMarkup from "@/components/shared/SchemaMarkup";
 import BookDemoModal from "@/components/shared/BookDemoModal";
 import SubjectCard from "@/components/shared/SubjectCard";
 import { Check } from "lucide-react";
+import { SITE_URL } from "@/lib/constants/site";
 
 export const metadata: Metadata = generatePageMetadata({
   title: "1-on-1 Online Coding Classes India | Python, Java, C++, MERN Stack",
@@ -17,12 +18,12 @@ export default function CodingHubPage() {
   const serviceSchema = generateServiceSchema({
     name: "1-on-1 Online Coding Classes",
     description: "Personalized one-on-one online coding classes for school and college students across India. Learn Python, Java, C++, and MERN Stack with expert tutors.",
-    url: "https://clearkaro.in/coding",
+    url: `${SITE_URL}/coding`,
     audience: "School and College Students",
   });
   const breadcrumbSchema = generateBreadcrumbSchema([
-    { name: "Home", url: "https://clearkaro.in" },
-    { name: "Coding", url: "https://clearkaro.in/coding" },
+    { name: "Home", url: SITE_URL },
+    { name: "Coding", url: `${SITE_URL}/coding` },
   ]);
 
   const courses = [

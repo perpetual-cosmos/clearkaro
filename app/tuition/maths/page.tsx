@@ -11,6 +11,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
+import { SITE_URL } from "@/lib/constants/site";
 
 export const metadata: Metadata = generatePageMetadata({
   title: "Online Maths Tuition for Class 5–10 | 1-on-1 Expert Tutors",
@@ -26,9 +27,9 @@ export default function MathsTuitionPage() {
   });
 
   const breadcrumbSchema = generateBreadcrumbSchema([
-    { name: "Home", url: "https://clearkaro.in" },
-    { name: "Tuition", url: "https://clearkaro.in/tuition" },
-    { name: "Mathematics", url: "https://clearkaro.in/tuition/maths" },
+    { name: "Home", url: SITE_URL },
+    { name: "Tuition", url: `${SITE_URL}/tuition` },
+    { name: "Mathematics", url: `${SITE_URL}/tuition/maths` },
   ]);
 
   const curriculum = [
