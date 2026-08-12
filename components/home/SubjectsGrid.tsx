@@ -2,11 +2,11 @@ import CourseCard from "../shared/CourseCard";
 import { Sparkles } from "lucide-react";
 
 const SUBJECTS = [
-  { name: "Mathematics", slug: "maths", classes: ["5-10"], iconName: "Calculator", category: "tuition" },
-  { name: "Science", slug: "science", classes: ["5-10"], iconName: "Beaker", category: "tuition" },
-  { name: "Physics", slug: "physics", classes: ["9-10"], iconName: "Zap", category: "tuition" },
-  { name: "Chemistry", slug: "chemistry", classes: ["9-10"], iconName: "FlaskConical", category: "tuition" },
-  { name: "Biology", slug: "biology", classes: ["9-10"], iconName: "Dna", category: "tuition" },
+  { name: "Mathematics", slug: "maths", classes: ["5-12"], iconName: "Calculator", category: "tuition" },
+  { name: "Science", slug: "science", classes: ["5-12"], iconName: "Beaker", category: "tuition" },
+  { name: "Physics", slug: "physics", classes: ["9-12"], iconName: "Zap", category: "tuition" },
+  { name: "Chemistry", slug: "chemistry", classes: ["9-12"], iconName: "FlaskConical", category: "tuition" },
+  { name: "Biology", slug: "biology", classes: ["9-12"], iconName: "Dna", category: "tuition" },
   { name: "Python", slug: "python", iconName: "Code2", category: "coding" },
   { name: "MERN Stack", slug: "mern-stack", iconName: "Layers", category: "coding" },
   { name: "Doubt Solving", slug: "doubt-solving", iconName: "MessageCircleQuestion", category: "tuition" },
