@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import HeroSection from "@/components/home/HeroSection";
 import SubjectsGrid from "@/components/home/SubjectsGrid";
 import HowItWorks from "@/components/home/HowItWorks";
+import WhyClearKaro from "@/components/home/WhyClearKaro";
+import EmailLeadMagnet from "@/components/home/EmailLeadMagnet";
 import TestimonialsCarousel from "@/components/home/TestimonialsCarousel";
 import CityCoverageSection from "@/components/home/CityCoverageSection";
 import CTABanner from "@/components/home/CTABanner";
@@ -23,8 +25,10 @@ export default function Home() {
       <SchemaMarkup schema={generateOrganizationSchema()} />
       <SchemaMarkup schema={generateFAQSchema(faqs)} />
       <HeroSection />
+      <WhyClearKaro />
       <SubjectsGrid />
       <HowItWorks />
+      <EmailLeadMagnet />
       <CityCoverageSection />
       <TestimonialsCarousel />
 
@@ -47,4 +51,3 @@ export default function Home() {
     </main>
   );
 }
-

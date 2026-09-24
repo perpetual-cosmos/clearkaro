@@ -1,4 +1,20 @@
 import { SITE_URL } from "@/lib/constants/site";
+import { testimonials } from "@/lib/constants/testimonials";
+
+const reviewListSchema = testimonials.map((t) => ({
+  "@type": "Review",
+  "author": {
+    "@type": "Person",
+    "name": t.name
+  },
+  "reviewRating": {
+    "@type": "Rating",
+    "ratingValue": t.rating,
+    "bestRating": "5",
+    "worstRating": "1"
+  },
+  "reviewBody": t.content
+}));
 
 export const generateOrganizationSchema = () => ({
   "@context": "https://schema.org",
@@ -7,12 +23,20 @@ export const generateOrganizationSchema = () => ({
   "url": SITE_URL,
   "logo": {
     "@type": "ImageObject",
-    "url": `${SITE_URL}/logo.png`,
+    "url": `${SITE_URL}/icon.png`,
     "width": 512,
     "height": 512
   },
-  "description": "ClearKaro is an online tutoring platform founded by Tarun Singh (B.Tech graduate) offering 1-on-1 personalized coding and academic tuition for school and college students across India. Subjects include Mathematics, Science, Physics, Chemistry, Biology, Python, Java, C++, and MERN Stack.",
+  "description": "ClearKaro is an online tutoring platform founded by Tarun Singh offering 1-on-1 personalized coding and academic tuition for school and college students across India. Subjects include Mathematics, Science, Physics, Chemistry, Biology, Python, Java, C++, and MERN Stack.",
   "telephone": "+91-9451172458",
+  "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": "4.9",
+    "reviewCount": testimonials.length.toString(),
+    "bestRating": "5",
+    "worstRating": "1"
+  },
+  "review": reviewListSchema,
   "contactPoint": {
     "@type": "ContactPoint",
     "telephone": "+91-9451172458",
@@ -67,13 +91,9 @@ export const generateFounderPersonSchema = () => ({
   "@type": "Person",
   "name": "Tarun Singh",
   "jobTitle": "Founder & Coding Tutor",
-  "description": "Tarun Singh is a B.Tech graduate and the founder of ClearKaro, an online tutoring platform based in Kanpur, Uttar Pradesh. He specializes in programming education, coding mentorship, and personalized academic tuition for school and college students across India.",
+  "description": "Tarun Singh is a B.Tech graduate and founder of ClearKaro, an online tutoring platform based in Kanpur, Uttar Pradesh. He specializes in programming education, coding mentorship, and personalized academic tuition for school and college students across India.",
   "url": `${SITE_URL}/about`,
-  "image": `${SITE_URL}/tarunsinghmod.png`,
-  "alumniOf": {
-    "@type": "EducationalOrganization",
-    "name": "B.Tech Engineering College"
-  },
+  "image": `${SITE_URL}/icon.png`,
   "knowsAbout": [
     "Programming",
     "Coding",
@@ -84,16 +104,8 @@ export const generateFounderPersonSchema = () => ({
     "Mathematics",
     "Physics",
     "Computer Science",
-    "Online Tutoring",
-    "Placement Preparation",
-    "Coding Interview Preparation"
+    "Online Tutoring"
   ],
-  "hasOccupation": {
-    "@type": "Occupation",
-    "name": "Online Tutor and Coding Mentor",
-    "occupationalCategory": "Education",
-    "skills": "Programming, Mathematics, Physics, Online Teaching"
-  },
   "worksFor": {
     "@type": "EducationalOrganization",
     "name": "ClearKaro",
@@ -104,11 +116,7 @@ export const generateFounderPersonSchema = () => ({
     "addressLocality": "Kanpur",
     "addressRegion": "Uttar Pradesh",
     "addressCountry": "IN"
-  },
-  "sameAs": [
-    SITE_URL,
-    `${SITE_URL}/about`
-  ]
+  }
 });
 
 export const generateWebSiteSchema = () => ({
@@ -120,14 +128,6 @@ export const generateWebSiteSchema = () => ({
   "publisher": {
     "@type": "EducationalOrganization",
     "name": "ClearKaro"
-  },
-  "potentialAction": {
-    "@type": "SearchAction",
-    "target": {
-      "@type": "EntryPoint",
-      "urlTemplate": `${SITE_URL}/search?q={search_term_string}`
-    },
-    "query-input": "required name=search_term_string"
   }
 });
 
@@ -171,40 +171,91 @@ export const generateBreadcrumbSchema = (
     "@type": "ListItem",
     "position": idx + 1,
     "name": crumb.name,
-    "item": crumb.url
+    "item": crumb.url.startsWith("http") ? crumb.url : `${SITE_URL}${crumb.url}`
   }))
 });
 
-export const generateCourseSchema = (course: any) => ({
+export const generateCourseSchema = (course: {
+  name: string;
+  description: string;
+  url?: string;
+  provider?: string;
+}) => ({
   "@context": "https://schema.org",
   "@type": "Course",
   "name": course.name,
   "description": course.description,
+  "url": course.url ? (course.url.startsWith("http") ? course.url : `${SITE_URL}${course.url}`) : SITE_URL,
   "provider": {
-    "@type": "Organization",
+    "@type": "EducationalOrganization",
     "name": "ClearKaro",
-    "sameAs": SITE_URL
+    "url": SITE_URL
+  },
+  "offers": [
+    {
+      "@type": "Offer",
+      "category": "Free Demo Class",
+      "price": "0",
+      "priceCurrency": "INR",
+      "availability": "https://schema.org/InStock",
+      "url": `${SITE_URL}/book-demo`
+    }
+  ],
+  "hasCourseInstance": {
+    "@type": "CourseInstance",
+    "courseMode": "Online 1-on-1 Interactive Live Classes",
+    "instructor": {
+      "@type": "Person",
+      "name": "Tarun Singh & ClearKaro Tutors"
+    }
+  },
+  "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": "4.9",
+    "reviewCount": testimonials.length.toString(),
+    "bestRating": "5",
+    "worstRating": "1"
   }
 });
 
-export const generateLocalBusinessSchema = (city: any) => ({
+export const generateLocalBusinessSchema = (city: { name: string; slug: string; state: string }) => ({
   "@context": "https://schema.org",
   "@type": "LocalBusiness",
-  "name": `ClearKaro Online Tuition ${city.name}`,
-  "description": `Best online 1-on-1 tuition in ${city.name} for school and coding.`,
+  "@id": `${SITE_URL}/locations/${city.slug}#localbusiness`,
+  "name": `ClearKaro 1-on-1 Online Tuition ${city.name}`,
+  "description": `Best online 1-on-1 academic tuition and coding classes in ${city.name} for CBSE, ICSE, UP Board and College students.`,
   "url": `${SITE_URL}/locations/${city.slug}`,
+  "telephone": "+91-9451172458",
+  "priceRange": "₹₹",
+  "image": `${SITE_URL}/icon.png`,
   "address": {
     "@type": "PostalAddress",
     "addressLocality": city.name,
     "addressRegion": city.state,
     "addressCountry": "IN"
-  }
+  },
+  "geo": {
+    "@type": "GeoCoordinates",
+    "addressCountry": "IN"
+  },
+  "areaServed": {
+    "@type": "City",
+    "name": city.name
+  },
+  "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": "4.9",
+    "reviewCount": testimonials.length.toString(),
+    "bestRating": "5",
+    "worstRating": "1"
+  },
+  "review": reviewListSchema
 });
 
 export const generateFAQSchema = (faqs: { question: string; answer: string }[]) => ({
   "@context": "https://schema.org",
   "@type": "FAQPage",
-  "mainEntity": faqs.map(faq => ({
+  "mainEntity": faqs.map((faq) => ({
     "@type": "Question",
     "name": faq.question,
     "acceptedAnswer": {
@@ -213,5 +264,40 @@ export const generateFAQSchema = (faqs: { question: string; answer: string }[]) 
     }
   }))
 });
+
+export const generateBlogPostingSchema = (post: {
+  title: string;
+  description: string;
+  slug: string;
+  publishedAt: string;
+  updatedAt?: string;
+  authorName?: string;
+}) => ({
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": post.title,
+  "description": post.description,
+  "url": `${SITE_URL}/blog/${post.slug}`,
+  "datePublished": post.publishedAt,
+  "dateModified": post.updatedAt || post.publishedAt,
+  "author": {
+    "@type": "Person",
+    "name": post.authorName || "Tarun Singh",
+    "url": `${SITE_URL}/about`
+  },
+  "publisher": {
+    "@type": "EducationalOrganization",
+    "name": "ClearKaro",
+    "logo": {
+      "@type": "ImageObject",
+      "url": `${SITE_URL}/icon.png`
+    }
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": `${SITE_URL}/blog/${post.slug}`
+  }
+});
+
 
 

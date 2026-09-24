@@ -30,6 +30,7 @@ const NAV_LINKS = [
       { name: "MERN Stack", href: "/coding/mern-stack" },
     ],
   },
+  { name: "Blog", href: "/blog" },
   { name: "Cities", href: "/locations" },
   { name: "Pricing", href: "/pricing" },
   { name: "About", href: "/about" },
